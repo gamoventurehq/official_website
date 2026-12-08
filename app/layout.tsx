@@ -27,7 +27,12 @@ export const metadata: Metadata = {
   },
   description:
     "Independent studio in India building brand identities from scratch, custom websites, photo and AI-assisted visuals, and ongoing social presence.",
-  icons: { icon: "/logos/symbol.png" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/logos/symbol.png", type: "image/png" },
+    ],
+  },
   openGraph: {
     title: "Gamoventure | Brand, Web & Visual Studio",
     description:

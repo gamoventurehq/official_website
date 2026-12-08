@@ -79,6 +79,9 @@ for (const path of paths) {
 }
 
 test("robots, sitemap, redirects, 404 recovery, and AI discovery files work", async ({ page, request }) => {
+  const favicon = await request.get("/favicon.ico");
+  expect(favicon.status()).toBe(200);
+
   const robots = await request.get("/robots.txt");
   expect(robots.status()).toBe(200);
   expect(await robots.text()).toContain("Sitemap:");
