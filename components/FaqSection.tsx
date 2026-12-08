@@ -3,8 +3,8 @@ import { JsonLd } from "./JsonLd";
 
 export function FaqSection({
   id = "faq-heading",
-  eyebrow = "Common questions",
-  heading = "Frequently asked questions.",
+  eyebrow,
+  heading = "Common questions.",
   faqs,
 }: {
   id?: string;
@@ -16,7 +16,7 @@ export function FaqSection({
     <section className="faq-section" aria-labelledby={id}>
       <JsonLd data={faqJsonLd(faqs)} />
       <header className="faq-header">
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
         <h2 id={id}>{heading}</h2>
       </header>
       <dl className="faq-list">

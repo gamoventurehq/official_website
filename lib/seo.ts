@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 
 export const productionOrigin = "https://www.gamoventure.in";
 export const linkedinUrl = "https://www.linkedin.com/company/gamoventure";
-export const siteLastUpdated = "2026-11-23";
-export const siteLastUpdatedDisplay = "23 November 2026";
-export const privacyEffectiveDate = "2026-09-10";
-export const termsEffectiveDate = "2026-08-26";
+export const siteLastUpdated = "2026-12-08";
+export const siteLastUpdatedDisplay = "8 December 2026";
+export const privacyEffectiveDate = "2026-12-08";
+export const termsEffectiveDate = "2026-12-04";
 
 export function resolveSiteOrigin(value?: string): string {
   const input = value?.trim() || productionOrigin;
@@ -19,7 +19,7 @@ export function resolveSiteOrigin(value?: string): string {
 }
 
 export const siteOrigin = resolveSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-export const isPreview = process.env.VERCEL_ENV === "preview";
+export const isPreview = process.env.VERCEL_ENV === "preview" || process.env.CLOUDFLARE_ENV === "preview";
 
 type PageMetadataOptions = {
   image?: string;
@@ -78,7 +78,8 @@ export const organization = {
   name: "Gamoventure",
   url: siteOrigin,
   logo: `${siteOrigin}/logos/generated/symbol_full.png`,
-  description: "An independent digital product and solutions studio building business websites, custom software, and operational systems.",
+  description:
+    "Gamoventure is an independent brand, web, and visual studio based in India, building brand identities from scratch, custom websites, physical and AI-assisted studio visuals, and ongoing social presence.",
   email: "hello@gamoventure.in",
   telephone: "+918080251000",
   areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
@@ -90,12 +91,14 @@ export const organization = {
     availableLanguage: ["en"],
   },
   knowsAbout: [
-    "Custom Business Software",
-    "Business Websites",
-    "Customer Portals",
-    "Workflow Automation",
-    "Point of Sale Systems",
-    "Digital Product Development",
+    "Brand Identity Design",
+    "Custom Website Design and Engineering",
+    "Interactive Product Launches",
+    "GSAP Motion Choreography",
+    "WebGL and Shader Visuals",
+    "Commercial Product Photography",
+    "AI-Assisted Image and Video Production",
+    "Instagram and LinkedIn Brand Presence",
   ],
   sameAs: [linkedinUrl],
 };
@@ -128,47 +131,6 @@ export function breadcrumbJsonLd(items: readonly BreadcrumbItem[]) {
   };
 }
 
-export type ServiceOfferInput = {
-  name: string;
-  priceInr: string;
-  description: string;
-};
-
-export function serviceJsonLd(input: {
-  slug: string;
-  title: string;
-  description: string;
-  offers?: readonly ServiceOfferInput[];
-}) {
-  const serviceUrl = new URL(`/services/${input.slug}`, siteOrigin).href;
-  return {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${serviceUrl}#service`,
-    name: input.title,
-    description: input.description,
-    url: serviceUrl,
-    provider: { "@id": `${siteOrigin}/#organization` },
-    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
-    ...(input.offers?.length
-      ? {
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: `${input.title} Packages`,
-            itemListElement: input.offers.map((offer) => ({
-              "@type": "Offer",
-              name: offer.name,
-              description: offer.description,
-              price: offer.priceInr,
-              priceCurrency: "INR",
-              url: serviceUrl,
-            })),
-          },
-        }
-      : {}),
-  };
-}
-
 export type FaqItem = {
   question: string;
   answer: string;
@@ -189,33 +151,60 @@ export function faqJsonLd(faqs: readonly FaqItem[]) {
   };
 }
 
-export function caseStudyJsonLd(input: {
-  path: string;
-  headline: string;
+export function serviceJsonLd(service: {
+  name: string;
   description: string;
-  image: string;
-  datePublished: string;
-  dateModified: string;
-  softwareName: string;
-  operatingSystem: string;
+  path: string;
+  serviceType: string;
 }) {
-  const pageUrl = new URL(input.path, siteOrigin).href;
   return {
     "@context": "https://schema.org",
-    "@type": "Article",
-    headline: input.headline,
-    description: input.description,
-    mainEntityOfPage: pageUrl,
-    image: [new URL(input.image, siteOrigin).href],
-    datePublished: input.datePublished,
-    dateModified: input.dateModified,
-    author: { "@id": `${siteOrigin}/#organization` },
-    publisher: { "@id": `${siteOrigin}/#organization` },
-    about: {
-      "@type": "SoftwareApplication",
-      name: input.softwareName,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: input.operatingSystem,
-    },
+    "@type": "Service",
+    name: service.name,
+    serviceType: service.serviceType,
+    description: service.description,
+    url: new URL(service.path, siteOrigin).href,
+    provider: { "@id": `${siteOrigin}/#organization` },
+    areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
+  };
+}
+
+export function offerCatalogJsonLd(
+  items: readonly { name: string; description: string; path: string }[],
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Gamoventure Studio Services",
+    url: new URL("/capabilities", siteOrigin).href,
+    itemListElement: items.map((item) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: item.name,
+        description: item.description,
+        url: new URL(item.path, siteOrigin).href,
+        provider: { "@id": `${siteOrigin}/#organization` },
+      },
+    })),
+  };
+}
+
+export function creativeWorkJsonLd(work: {
+  name: string;
+  description: string;
+  path: string;
+  liveUrl: string;
+  keywords: readonly string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: work.name,
+    description: work.description,
+    url: new URL(work.path, siteOrigin).href,
+    sameAs: [work.liveUrl],
+    creator: { "@id": `${siteOrigin}/#organization` },
+    keywords: work.keywords.join(", "),
   };
 }

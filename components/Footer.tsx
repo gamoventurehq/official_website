@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contact } from "./siteContent";
+import { capabilities, contact } from "./siteContent";
 import { linkedinUrl } from "@/lib/seo";
 
 export function Footer() {
@@ -12,21 +12,22 @@ export function Footer() {
             <Image src="/logos/symbol.png" alt="" width={38} height={38} />
             <span className="brand-wordmark">Gamoventure</span>
           </Link>
-          <p>Custom software, business websites, and operational systems for growing businesses.</p>
+          <p>Independent brand, web, and visual studio building cohesive presence under one roof.</p>
         </div>
         <div className="footer-nav">
           <span>Explore</span>
-          <Link href="/capabilities">Capabilities</Link>
+          <Link href="/capabilities">Practice</Link>
           <Link href="/work">Work</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div className="footer-nav">
           <span>Services</span>
-          <Link href="/services/business-websites">Business Websites & Packages</Link>
-          <Link href="/services/custom-business-software">Custom Business Software</Link>
-          <Link href="/services/product-development">Product Development</Link>
-          <Link href="/work/egg-express-pos">Egg Express POS Case Study</Link>
+          {capabilities.map((capability) => (
+            <Link href={`/capabilities/${capability.slug}`} key={capability.slug}>
+              {capability.navTitle}
+            </Link>
+          ))}
         </div>
         <div className="footer-nav">
           <span>Start a conversation</span>
@@ -37,12 +38,12 @@ export function Footer() {
         </div>
       </div>
       <div className="page-shell footer-legal">
-        <p>© {new Date().getFullYear()} Gamoventure. Independent digital product and solutions studio.</p>
+        <p>© {new Date().getFullYear()} Gamoventure. Independent brand, web, and visual studio.</p>
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <a href="/pricing.md">Pricing spec</a>
           <a href="/llms.txt">LLMs.txt</a>
+          <a href="/pricing.md">Scope guide</a>
         </div>
       </div>
     </footer>

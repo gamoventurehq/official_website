@@ -2,14 +2,16 @@ import type { ReactNode } from "react";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { PortfolioMotion } from "./PortfolioMotion";
+import { SiteParticleField } from "./SiteParticleField";
 
 export function SitePage({ children }: { children: ReactNode }) {
   return (
     <div className="site-frame">
+      <SiteParticleField />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <PortfolioMotion />
       <Navbar />
-      <main id="main-content" tabIndex={-1}>{children}</main>
+      <main className="site-main" id="main-content" tabIndex={-1}>{children}</main>
       <Footer />
     </div>
   );

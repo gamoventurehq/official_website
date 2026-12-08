@@ -1,6 +1,6 @@
 "use client";
 
-import gsap from "gsap";
+import type gsap from "gsap";
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BRAND_SPLASH_REPLAY_EVENT } from "./brandSplashEvent";
@@ -51,7 +51,9 @@ export function BrandSplash() {
 
     const root = rootRef.current;
     const site = document.querySelector<HTMLElement>(".site-frame");
-    const heroArt = document.querySelector<HTMLElement>(".hero-art");
+    const heroArt = document.querySelector<HTMLElement>(".hero-art")
+      ?? document.querySelector<HTMLElement>(".site-nav .wordmark img");
+    const isNavLogoTarget = heroArt?.matches(".site-nav .wordmark img") ?? false;
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let finished = false;
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -96,105 +98,118 @@ export function BrandSplash() {
     const motionChanged = () => { if (motion.matches) finish(); };
     motion.addEventListener("change", motionChanged);
 
-    const context = gsap.context(() => {
-      const timeline = gsap.timeline({ onComplete: finish });
-      timelineRef.current = timeline;
+    let disposed = false;
+    let context: gsap.Context | null = null;
 
-      gsap.set(root, { autoAlpha: 1, pointerEvents: "auto" });
-      gsap.set([topPanelRef.current, bottomPanelRef.current], { yPercent: 0 });
-      gsap.set(plateRef.current, { autoAlpha: 0, scale: 0.72, rotate: -5 });
-      gsap.set(ringsRef.current, { autoAlpha: 0, scale: 0.78, rotate: -8 });
-      gsap.set(ringsBloomRef.current, { autoAlpha: 0, scale: 0.86 });
-      gsap.set(innerRef.current, { autoAlpha: 0, scale: 0.72, rotate: 7 });
-      gsap.set(innerBloomRef.current, { autoAlpha: 0, scale: 0.8 });
-      gsap.set(pulseRef.current, { autoAlpha: 0, scale: 0.65 });
-      gsap.set(wordmarkRef.current, { autoAlpha: 0, xPercent: -50, y: 34, letterSpacing: "0.28em" });
-      gsap.set(marqueeRef.current, { autoAlpha: 0 });
-      gsap.set(emblemRef.current, { x: 0, y: 0, scale: 1, transformOrigin: "center center" });
+    if (prefersReducedMotion) {
+      finish();
+    } else {
+      void import("gsap").then(({ default: gsapModule }) => {
+        if (disposed || finished) return;
+        context = gsapModule.context(() => {
+          const timeline = gsapModule.timeline({ onComplete: finish });
+          timelineRef.current = timeline;
 
-      if (prefersReducedMotion) {
-        finish();
-        return;
-      }
+          gsapModule.set(root, { autoAlpha: 1, pointerEvents: "auto" });
+          gsapModule.set([topPanelRef.current, bottomPanelRef.current], { yPercent: 0 });
+          gsapModule.set(plateRef.current, { autoAlpha: 0, scale: 0.72, rotate: -5 });
+          gsapModule.set(ringsRef.current, { autoAlpha: 0, scale: 0.78, rotate: -8 });
+          gsapModule.set(ringsBloomRef.current, { autoAlpha: 0, scale: 0.86 });
+          gsapModule.set(innerRef.current, { autoAlpha: 0, scale: 0.72, rotate: 7 });
+          gsapModule.set(innerBloomRef.current, { autoAlpha: 0, scale: 0.8 });
+          gsapModule.set(pulseRef.current, { autoAlpha: 0, scale: 0.65 });
+          gsapModule.set(wordmarkRef.current, { autoAlpha: 0, xPercent: -50, y: 34, letterSpacing: "0.28em" });
+          gsapModule.set(marqueeRef.current, { autoAlpha: 0 });
+          gsapModule.set(emblemRef.current, { x: 0, y: 0, scale: 1, transformOrigin: "center center" });
 
-      timeline
-        .to(plateRef.current, { autoAlpha: 0.96, scale: 1, rotate: 0, duration: 0.34, ease: "expo.out" }, 0.05)
-        .to(ringsRef.current, {
-          autoAlpha: 1,
-          scale: 1,
-          rotate: 0,
-          duration: 0.46,
-          ease: "expo.out",
-          filter: "drop-shadow(0 0 14px rgba(255,150,102,.95)) drop-shadow(0 0 42px rgba(255,150,102,.72))",
-        }, 0.26)
-        .to(ringsBloomRef.current, { autoAlpha: 0.92, scale: 1.04, duration: 0.34, ease: "power2.out" }, 0.34)
-        .to(pulseRef.current, { autoAlpha: 0.8, scale: 1.45, duration: 0.38, ease: "power2.out" }, 0.42)
-        .to(pulseRef.current, { autoAlpha: 0, scale: 1.86, duration: 0.28, ease: "power2.in" }, 0.68)
-        .to(innerRef.current, {
-          autoAlpha: 1,
-          scale: 1,
-          rotate: 0,
-          duration: 0.44,
-          ease: "expo.out",
-          filter: "drop-shadow(0 0 12px rgba(255,150,102,1)) drop-shadow(0 0 36px rgba(255,150,102,.78))",
-        }, 0.74)
-        .to(innerBloomRef.current, { autoAlpha: 0.96, scale: 1.04, duration: 0.34, ease: "power2.out" }, 0.8)
-        .to(emblemRef.current, { scale: 1.045, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, 1.12)
-        .to(wordmarkRef.current, {
-          autoAlpha: 1,
-          y: 0,
-          letterSpacing: "0.08em",
-          duration: 0.42,
-          ease: "expo.out",
-        }, 1.2)
-        .to(marqueeRef.current, { autoAlpha: 0.16, duration: 0.26, ease: "power2.out" }, 1.32)
-        .to(".splash-marquee-track", { xPercent: -12, duration: 0.65, ease: "none" }, 1.32)
-        .to(wordmarkRef.current, { autoAlpha: 0, y: -22, duration: 0.22, ease: "power2.in" }, 1.78)
-        .to(marqueeRef.current, { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, 1.78)
-        .set(heroArt, { autoAlpha: 0 }, 1.8)
-        .to(emblemRef.current, {
-          x: () => {
-            if (!heroArt || !emblemRef.current) return 0;
-            const source = emblemRef.current.getBoundingClientRect();
-            const target = heroArt.getBoundingClientRect();
-            return target.left + target.width / 2 - (source.left + source.width / 2);
-          },
-          y: () => {
-            if (!heroArt || !emblemRef.current) return 0;
-            const source = emblemRef.current.getBoundingClientRect();
-            const target = heroArt.getBoundingClientRect();
-            const targetScale = Math.min((target.width / source.width) * 0.78, window.innerWidth <= 620 ? 0.9 : 1.08);
-            const targetCenter = target.top + target.height / 2;
-            const sourceCenter = source.top + source.height / 2;
+          timeline
+            .to(plateRef.current, { autoAlpha: 0.96, scale: 1, rotate: 0, duration: 0.34, ease: "expo.out" }, 0.05)
+            .to(ringsRef.current, {
+              autoAlpha: 1,
+              scale: 1,
+              rotate: 0,
+              duration: 0.46,
+              ease: "expo.out",
+              filter: "drop-shadow(0 0 14px rgba(255,150,102,.95)) drop-shadow(0 0 42px rgba(255,150,102,.72))",
+            }, 0.26)
+            .to(ringsBloomRef.current, { autoAlpha: 0.92, scale: 1.04, duration: 0.34, ease: "power2.out" }, 0.34)
+            .to(pulseRef.current, { autoAlpha: 0.8, scale: 1.45, duration: 0.38, ease: "power2.out" }, 0.42)
+            .to(pulseRef.current, { autoAlpha: 0, scale: 1.86, duration: 0.28, ease: "power2.in" }, 0.68)
+            .to(innerRef.current, {
+              autoAlpha: 1,
+              scale: 1,
+              rotate: 0,
+              duration: 0.44,
+              ease: "expo.out",
+              filter: "drop-shadow(0 0 12px rgba(255,150,102,1)) drop-shadow(0 0 36px rgba(255,150,102,.78))",
+            }, 0.74)
+            .to(innerBloomRef.current, { autoAlpha: 0.96, scale: 1.04, duration: 0.34, ease: "power2.out" }, 0.8)
+            .to(emblemRef.current, { scale: 1.045, duration: 0.16, ease: "power2.out", yoyo: true, repeat: 1 }, 1.12)
+            .to(wordmarkRef.current, {
+              autoAlpha: 1,
+              y: 0,
+              letterSpacing: "0.08em",
+              duration: 0.42,
+              ease: "expo.out",
+            }, 1.2)
+            .to(marqueeRef.current, { autoAlpha: 0.16, duration: 0.26, ease: "power2.out" }, 1.32)
+            .to(".splash-marquee-track", { xPercent: -12, duration: 0.65, ease: "none" }, 1.32)
+            .to(wordmarkRef.current, { autoAlpha: 0, y: -22, duration: 0.22, ease: "power2.in" }, 1.78)
+            .to(marqueeRef.current, { autoAlpha: 0, duration: 0.2, ease: "power2.in" }, 1.78);
+          if (heroArt) {
+            timeline.set(heroArt, { autoAlpha: 0 }, 1.8);
+          }
 
-            if (window.innerWidth > 620) return targetCenter - sourceCenter;
+          timeline
+            .to(emblemRef.current, {
+              x: () => {
+                if (!heroArt || !emblemRef.current) return 0;
+                const source = emblemRef.current.getBoundingClientRect();
+                const target = heroArt.getBoundingClientRect();
+                return target.left + target.width / 2 - (source.left + source.width / 2);
+              },
+              y: () => {
+                if (!heroArt || !emblemRef.current) return 0;
+                const source = emblemRef.current.getBoundingClientRect();
+                const target = heroArt.getBoundingClientRect();
+                const targetCenter = target.top + target.height / 2;
+                const sourceCenter = source.top + source.height / 2;
+                if (isNavLogoTarget || window.innerWidth > 620) return targetCenter - sourceCenter;
 
-            const transformedHalfHeight = source.height * targetScale / 2;
-            const safeTargetCenter = Math.min(
-              targetCenter,
-              window.innerHeight - transformedHalfHeight - 24,
-            );
-            return safeTargetCenter - sourceCenter;
-          },
-          scale: () => {
-            if (!heroArt || !emblemRef.current) return 0.82;
-            return Math.min(
-              (heroArt.getBoundingClientRect().width / emblemRef.current.getBoundingClientRect().width) * 0.78,
-              window.innerWidth <= 620 ? 0.9 : 1.08,
-            );
-          },
-          duration: 0.52,
-          ease: "expo.inOut",
-        }, 1.84)
-        .to(topPanelRef.current, { yPercent: -101, duration: 0.48, ease: "expo.inOut" }, 1.88)
-        .to(bottomPanelRef.current, { yPercent: 101, duration: 0.48, ease: "expo.inOut" }, 1.88)
-        .to(heroArt, { autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 2.18)
-        .to(emblemRef.current, { autoAlpha: 0, duration: 0.22, ease: "power2.out" }, 2.22)
-        .to(root, { autoAlpha: 0, pointerEvents: "none", duration: 0.16 }, 2.32);
-    }, root);
+                const targetScale = Math.min((target.width / source.width) * 0.78, 0.9);
+                const transformedHalfHeight = source.height * targetScale / 2;
+                const safeTargetCenter = Math.min(
+                  targetCenter,
+                  window.innerHeight - transformedHalfHeight - 24,
+                );
+                return safeTargetCenter - sourceCenter;
+              },
+              scale: () => {
+                if (!heroArt || !emblemRef.current) return 0.82;
+                const ratio = heroArt.getBoundingClientRect().width / emblemRef.current.getBoundingClientRect().width;
+                if (isNavLogoTarget) return ratio;
+                return Math.min(ratio * 0.78, window.innerWidth <= 620 ? 0.9 : 1.08);
+              },
+              duration: 0.52,
+              ease: "expo.inOut",
+            }, 1.84)
+            .to(topPanelRef.current, { yPercent: -101, duration: 0.48, ease: "expo.inOut" }, 1.88)
+            .to(bottomPanelRef.current, { yPercent: 101, duration: 0.48, ease: "expo.inOut" }, 1.88);
+
+          if (heroArt) {
+            timeline.to(heroArt, { autoAlpha: 1, duration: 0.28, ease: "power2.out" }, 2.18);
+          }
+
+          timeline
+            .to(emblemRef.current, { autoAlpha: 0, duration: 0.22, ease: "power2.out" }, 2.22)
+            .to(root, { autoAlpha: 0, pointerEvents: "none", duration: 0.16 }, 2.32);
+        }, root);
+      });
+    }
 
     return () => {
-      context.revert();
+      disposed = true;
+      context?.revert();
       timelineRef.current = null;
       finishRef.current = null;
       window.clearTimeout(timeout);

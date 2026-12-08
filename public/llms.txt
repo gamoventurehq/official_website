@@ -1,30 +1,33 @@
 # Gamoventure
 
-> Gamoventure is an independent software engineering and web development studio serving growing businesses in India and internationally. We build fixed-scope informational business websites (₹10,000 and ₹25,000), customer portals, offline-capable operational systems, and custom software products shaped around daily workflows.
+> Gamoventure is an independent brand, web, and visual studio based in India, collaborating with founder-led businesses, manufacturers, craft labels, and early-stage teams worldwide. We build brand identities from scratch, custom websites, physical and AI-assisted studio visuals, and ongoing social presence across Instagram, LinkedIn, and other platforms.
 
-Last updated: 2026-11-23
+Last updated: 2026-12-08
 Website: https://www.gamoventure.in
 Email: hello@gamoventure.in
 Telephone / WhatsApp: +91 8080251000
 LinkedIn: https://www.linkedin.com/company/gamoventure
 
-## Core services and pricing
+## Studio practice
 
-- [Business Websites & Customer Portals](https://www.gamoventure.in/services/business-websites): Fixed informational website packages at ₹10,000 (up to 5 pages, 5 business days) and ₹25,000 (up to 8 pages, 10 business days, custom layouts, Search Console and analytics setup). Portals quoted separately.
-- [Machine-readable website pricing spec](https://www.gamoventure.in/pricing.md): Full package comparison table, inclusions, turnaround terms, 30-day defect window, and exclusions.
-- [Custom Business Software & Automation](https://www.gamoventure.in/services/custom-business-software): Purpose-built order, billing, inventory, dashboard, and workflow automation systems, scoped and quoted after workflow discovery.
-- [Digital Product Design & Development](https://www.gamoventure.in/services/product-development): End-to-end discovery, UI design, full-stack development, automated testing, and release preparation for custom software products.
-- [Capabilities Overview](https://www.gamoventure.in/capabilities): Product strategy, digital experiences, business systems, product engineering, and post-launch maintenance.
+- [Practice & Capabilities](https://www.gamoventure.in/capabilities): Overview of Gamoventure's four practices, scoped projects vs. ongoing monthly retainers, and scope boundaries.
+- [Brand Identity](https://www.gamoventure.in/capabilities/brand-identity): Complete brand identities built from scratch in up to two weeks, covering positioning, logos, typography, color systems, and guidelines.
+- [Flagship Websites](https://www.gamoventure.in/capabilities/websites): Custom Next.js and React websites, interactive product launches, GSAP motion choreography, and WebGL visuals engineered in code.
+- [Visual Production](https://www.gamoventure.in/capabilities/visual-production): Physical product and studio photo shoots paired with art-directed AI image and video generation.
+- [Social Media & Presence](https://www.gamoventure.in/capabilities/social-presence): Ongoing Instagram, LinkedIn, and multi-platform content creation, monthly visuals, and brand positioning retainers.
 
 ## Selected client work
 
-- [Egg Express POS Case Study](https://www.gamoventure.in/work/egg-express-pos): Local-first Windows and PostgreSQL restaurant point-of-sale, kitchen order ticket (KOT), billing, and recipe-linked inventory system for a food outlet in Ulhasnagar, Maharashtra (currently in development; core demonstrated, live outlet rollout ahead).
-- [Client Work Index](https://www.gamoventure.in/work): Overview of Egg Express POS and the seven-page business website in development for Shree Maruti Transport Services (chemical and liquid cargo transporter in Bhiwandi, Maharashtra).
+- [Selected Work](https://www.gamoventure.in/work): Live previews and breakdowns of brand identities and websites built from scratch.
+- [KarmaRise D Global](https://www.gamoventure.in/work/karmarise-d-global): Brand identity from scratch and cross-border manufacturing website (karmarisedglobal.com).
+- [AlmaRise D Brand](https://www.gamoventure.in/work/almarise-d-brand): Brand identity from scratch and editorial collection website (almarisedbrand.com).
+- [Shree Maruti Transport Services](https://www.gamoventure.in/work/shree-maruti-transport): Brand identity from scratch and multi-page corporate website (shreemarutitransport.in).
 
-## Studio and policies
+## Scope, pricing, and policies
 
-- [About Gamoventure](https://www.gamoventure.in/about): Independent, remote-first digital product studio where clients work directly with the founding team.
+- [Engagement & Scope Guide (pricing.md)](https://www.gamoventure.in/pricing.md): Machine-readable summary of scoped projects, flexible monthly retainers, standalone tracks, and typical timelines.
+- [About Gamoventure](https://www.gamoventure.in/about): Independent, remote-first studio uniting brand identity, frontend engineering, visual production, and social presence under one roof.
 - [Contact Gamoventure](https://www.gamoventure.in/contact): Project inquiry form (two-business-day response target), direct email, telephone, and WhatsApp.
-- [Privacy Policy](https://www.gamoventure.in/privacy): Inquiry handling via Vercel and Hostinger SMTP, no advertising or analytics cookies.
-- [Terms of Use](https://www.gamoventure.in/terms): Website terms, inquiry disclaimers, and development-status disclosures.
-- [Full studio reference (llms-full.txt)](https://www.gamoventure.in/llms-full.txt): Single-file compilation of Gamoventure's services, pricing, case studies, capabilities, and FAQs.
+- [Privacy Policy](https://www.gamoventure.in/privacy): Inquiry handling via Cloudflare Workers, Turnstile, Resend, and Hostinger Email, with zero advertising or analytics cookies.
+- [Terms of Use](https://www.gamoventure.in/terms): Website terms, studio inquiry disclaimers, and intellectual property disclosures.
+- [Full studio reference (llms-full.txt)](https://www.gamoventure.in/llms-full.txt): Single-file compilation of Gamoventure's services, engagement models, client work, principles, and FAQs.

@@ -14,20 +14,18 @@ export default function NotFound() {
     <SitePage>
       <PageHero
         compact
-        eyebrow="404 error"
         title={<>Page not found.</>}
-        copy="The address may have changed, or the link you followed may be incomplete. Choose one of the main sections below to continue."
+        copy="The address may have changed, or the link you followed may be incomplete. Choose one of the studio pages below to continue."
       />
       <section className="chapter not-found-chapter">
         <div className="page-shell not-found-links">
           <h2>Where to go next</h2>
           <nav className="service-links" aria-label="Recovery links">
             <Link href="/">Homepage</Link>
-            <Link href="/capabilities">Capabilities & services</Link>
-            <Link href="/services/business-websites">Business website packages</Link>
-            <Link href="/services/custom-business-software">Custom business software</Link>
-            <Link href="/work">Client work</Link>
-            <Link href="/contact">Contact Gamoventure</Link>
+            <Link href="/capabilities">Studio practice</Link>
+            <Link href="/work">Selected work</Link>
+            <Link href="/about">About the studio</Link>
+            <Link href="/contact">Start a project</Link>
           </nav>
         </div>
       </section>

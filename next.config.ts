@@ -16,6 +16,41 @@ const nextConfig: NextConfig = {
         destination: "/capabilities",
         permanent: true,
       },
+      {
+        source: "/services/brand-identity",
+        destination: "/capabilities/brand-identity",
+        permanent: true,
+      },
+      {
+        source: "/services/websites",
+        destination: "/capabilities/websites",
+        permanent: true,
+      },
+      {
+        source: "/services/visual-production",
+        destination: "/capabilities/visual-production",
+        permanent: true,
+      },
+      {
+        source: "/services/social-presence",
+        destination: "/capabilities/social-presence",
+        permanent: true,
+      },
+      {
+        source: "/services/:slug",
+        destination: "/capabilities",
+        permanent: true,
+      },
+      {
+        source: "/work/egg-express-pos",
+        destination: "/work",
+        permanent: true,
+      },
+      {
+        source: "/work/procedural-ink-engine",
+        destination: "/work",
+        permanent: true,
+      },
     ];
   },
   headers() {
@@ -25,12 +60,8 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
-        source: "/:file(llms\\.txt|llms-full\\.txt)",
+        source: "/:file(llms\\.txt|llms-full\\.txt|pricing\\.md)",
         headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
-      },
-      {
-        source: "/pricing.md",
-        headers: [{ key: "Content-Type", value: "text/markdown; charset=utf-8" }],
       },
     ];
   },

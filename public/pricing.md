@@ -1,49 +1,49 @@
-# Pricing: Gamoventure
+# Engagement & Scope Guide: Gamoventure
 
-Last updated: 2026-11-23
-Canonical page: https://www.gamoventure.in/services/business-websites
-Contact: hello@gamoventure.in | +91 8080251000 | https://www.gamoventure.in/contact
+Last updated: 2026-12-08
+Website: https://www.gamoventure.in
+Contact: hello@gamoventure.in | +91 8080251000 (Telephone & WhatsApp)
 
-Gamoventure publishes fixed-scope Indian Rupee (INR) packages for informational business websites. Customer portals, custom business software, workflow automation, and full-stack product development are quoted individually after discovery.
+## Pricing model
 
-## Informational business website packages
+Gamoventure custom-scopes every engagement after an initial conversation around your goals, deliverables, and timeline. Fixed public price tiers are not published because scope varies by deliverable volume, shoot logistics, interactive complexity, and publishing cadence.
 
-| Deliverable | Business Website | Tailored Business Website |
-|---|---|---|
-| Fixed package fee | ₹10,000 | ₹25,000 |
-| Maximum pages | Up to 5 separate pages | Up to 8 separate pages |
-| Sections per page | Up to 5 agreed content sections | Up to 7 agreed content sections |
-| Design direction | Brand-adapted reusable layout system | Custom homepage and varied inner-page layouts |
-| Motion and interaction | Standard interface states | Restrained, purposeful content animation |
-| Copywriting | Included for agreed pages from client-supplied information | Included for agreed pages from client-supplied information |
-| Responsive build | Desktop, tablet, and phone | Desktop, tablet, and phone |
-| Enquiry form | 1 form (up to 6 fields) delivered to 1 email inbox | 1 form (up to 6 fields) delivered to 1 email inbox |
-| Contact and map links | Call, WhatsApp, social, and map/directions links where relevant | Call, WhatsApp, social, and map/directions links where relevant |
-| Search and analytics | Basic technical SEO foundations | Basic technical SEO + Google Search Console + 1 agreed analytics tool |
-| Revision rounds | 3 consolidated rounds | 5 consolidated rounds |
-| Production time | 5 business days | 10 business days |
+Clients can commission any single service track standalone or combine multiple tracks under one roof.
 
-## Scope notes and terms
+## Scoped projects
 
-- **Timing and allowances.** Production starts after Gamoventure receives the advance payment, complete brief, required content and assets, and necessary account access. Waiting time for client feedback is excluded. Page and section counts are maximum allowances, not targets to fill.
-- **Feedback and changes.** Each revision round is one consolidated feedback list from one client decision-maker. A new design direction, additional pages, or new functionality changes the scope. Fixes to Gamoventure's own implementation defects do not consume a revision round.
-- **Client-controlled services.** Domain registration, web hosting, business email, paid assets, paid plugins, and other third-party services are funded by the client and remain in client-controlled accounts.
-- **Post-launch defect window.** A 30-day post-launch defect-reporting window covers reproducible failures within the agreed delivered scope, excluding enhancements, client-made edits, or third-party outages. Ongoing maintenance and content updates are quoted separately.
-- **Search expectations.** Technical search foundations and analytics setup do not guarantee search rankings, traffic, enquiries, or sales.
+### Brand identity from scratch (`/capabilities/brand-identity`)
+- Typical timeline: Up to 2 weeks
+- Includes: Brand positioning and visual direction, logo marks and lockups, typography and color systems, brand guidelines, and web/print/social asset kits
+- Pricing: Custom-scoped per engagement
 
-## Excluded from both fixed website packages
+### Flagship websites and interactive builds (`/capabilities/websites`)
+- Typical timeline: Custom-scoped based on page count, copy structure, and interactive goals (commonly 3 to 6 weeks)
+- Includes: Custom Next.js and React production builds, responsive layout, GSAP motion choreography, WebGL visuals where fitting, structured buyer inquiry flows, accessibility, and SEO/AI discovery setup
+- Pricing: Custom-scoped per engagement
 
-- CMS or CRM functionality
-- Ecommerce, payment collection, or online ordering
-- Booking systems, user accounts, or private dashboards
-- File uploads, automated quotations, or custom integrations
-- Multilingual content or translation
-- Extensive research or legal-policy drafting
-- Logo design, full brand identity, photography, 3D work, or promotional video
-- Ongoing hosting, maintenance, SEO, or marketing services
+### Visual production: photo shoots, AI imagery, and video (`/capabilities/visual-production`)
+- Typical timeline: 1 to 3 weeks depending on physical shoot logistics and asset volume
+- Includes: Physical product and studio photo shoots, art-directed AI image and video generation, editorial lookbooks, and web/social media libraries
+- Pricing: Custom-scoped per shoot or asset pack
 
-## Custom software, portals, and product development
+## Ongoing retainers
 
-- **Custom Business Software & Automation** (`https://www.gamoventure.in/services/custom-business-software`): Order and inventory systems, internal dashboards, local-first POS tools, role-based access, and third-party API integrations. Quoted after workflow discovery.
-- **Digital Product Design & Development** (`https://www.gamoventure.in/services/product-development`): Product discovery, UI/UX design, full-stack application engineering, database and API modelling, automated testing, and release preparation. Quoted after discovery.
-- **Customer Portals**: Authenticated customer or partner workspaces are scoped and quoted separately from informational business websites.
+### Social media and brand presence (`/capabilities/social-presence`)
+- Typical cadence: Monthly retainer, flexibly scoped per client with no rigid universal minimum lock-in
+- Platforms: Instagram, LinkedIn, and supporting channels
+- Includes: Platform-native visual assets, carousels, short-form video, brand copywriting, publishing rhythm, and optional continuous website updates
+- Standalone availability: Yes, available even if Gamoventure did not build your current website
+- Pricing: Custom-scoped based on monthly volume and channels
+
+## Explicitly out of scope
+
+- Paid Meta or Google Ads media buying and ad-account management
+- Back-office ERP software and native point-of-sale systems
+- Bulk template websites
+
+## How to start
+
+- Web inquiry form: https://www.gamoventure.in/contact (reply target within two business days)
+- Direct email: hello@gamoventure.in
+- Telephone / WhatsApp: +91 8080251000

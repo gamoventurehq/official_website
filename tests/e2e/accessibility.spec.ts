@@ -34,35 +34,22 @@ test("introduction skips, restores access, runs once, and supports replay", asyn
   await expect(replay).toBeFocused();
 });
 
-test("video respects explicit sound and pause across scrolling", async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem("gamoventure:splash-seen", "true"));
-  await page.goto("/");
-  const video = page.locator(".egg-promo--cinema video");
-  await video.scrollIntoViewIfNeeded();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(false);
-  await page.keyboard.press("Tab");
-  await expect(video).toHaveJSProperty("muted", true);
-  await page.getByRole("button", { name: "Enable sound", exact: true }).click();
-  await expect(video).toHaveJSProperty("muted", false);
-  await page.getByRole("button", { name: "Pause showcase" }).click();
-  await expect(video).toHaveJSProperty("paused", true);
-  await page.locator("footer").scrollIntoViewIfNeeded();
-  await video.scrollIntoViewIfNeeded();
-  await expect(video).toHaveJSProperty("paused", true);
-  await page.getByRole("button", { name: "Play showcase" }).click();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(false);
-});
-
-test("reduced motion leaves the introduction and marquee static but allows manual video", async ({ page }) => {
+test("reduced motion leaves the introduction and marquee static", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(page.locator(".brand-splash")).toHaveCount(0);
   await expect(page.locator(".industry-marquee-track")).toHaveCSS("animation-name", "none");
-  const video = page.locator(".egg-promo--cinema video");
-  await video.scrollIntoViewIfNeeded();
-  await expect(video).toHaveJSProperty("paused", true);
-  await page.getByRole("button", { name: "Play showcase" }).click();
-  await expect.poll(() => video.evaluate((element: HTMLVideoElement) => element.paused)).toBe(false);
+});
+
+test("work page live viewports toggle interaction cleanly", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/work");
+  const toggles = page.getByRole("button", { name: "Interact" });
+  await expect(toggles).toHaveCount(3);
+  await toggles.first().click();
+  await expect(page.getByRole("button", { name: "Lock scroll" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Lock scroll" }).click();
+  await expect(page.getByRole("button", { name: "Interact" })).toHaveCount(3);
 });
 
 test("marquee pause control exposes and changes its state", async ({ page }) => {

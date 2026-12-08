@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const navigationItems = [
-  { href: "/capabilities", label: "Capabilities" },
+  { href: "/capabilities", label: "Practice" },
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },
 ];
@@ -15,7 +15,7 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`) || (href === "/capabilities" && pathname.startsWith("/services/"));
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -29,16 +29,15 @@ export function Navbar() {
   return (
     <header className="site-nav-wrap">
       <nav className="site-nav page-shell" aria-label="Main navigation">
-        <Link className="wordmark" href="/" aria-label="Gamoventure home">
-          <Image src="/logos/symbol.png" alt="" width={34} height={34} priority />
-          <span className="brand-wordmark">Gamoventure</span>
+        <Link className="wordmark wordmark--icon" href="/" aria-label="Gamoventure home">
+          <Image src="/logos/generated/symbol_full.png" alt="" width={36} height={36} priority />
         </Link>
 
         <div className="desktop-nav-links">
           {navigationItems.map((item) => <Link href={item.href} key={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</Link>)}
         </div>
 
-        <Link className="nav-contact" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Discuss your project <span aria-hidden="true">↗</span></Link>
+        <Link className="nav-contact" href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Start a project <span aria-hidden="true">↗</span></Link>
 
         <button
           className="menu-toggle"
@@ -57,7 +56,7 @@ export function Navbar() {
         {navigationItems.map((item) => (
           <Link href={item.href} key={item.href} aria-current={isCurrent(item.href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{item.label}</Link>
         ))}
-        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Discuss your project</Link>
+        <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined} onClick={() => setMenuOpen(false)}>Start a project</Link>
       </div>
     </header>
   );

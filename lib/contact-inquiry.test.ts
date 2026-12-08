@@ -1,18 +1,31 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { inquiryText, validateInquiry } from "./contact-inquiry";
+import { autoReplySubject, inquiryAutoReplyText, inquiryText, validateInquiry } from "./contact-inquiry";
 
-const valid = { name: "Visitor", business: "Example", email: "visitor@example.com", need: "A POS for our outlet.", consent: true, contactMethod: "Email" };
+const valid = { name: "Visitor", business: "Example", email: "visitor@example.com", need: "A flagship web launch.", consent: true, contactMethod: "Email" };
 
-test("normalizes an inquiry and preserves multiline project details", () => {
+test("normalizes an inquiry, preserves multiline project details, and defaults marketingOptIn to false", () => {
   const result = validateInquiry({ ...valid, name: " Visitor ", need: "First line\nSecond line" });
   assert.ok(result);
   assert.equal(result.name, "Visitor");
+  assert.equal(result.marketingOptIn, false);
   assert.match(inquiryText(result), /First line\nSecond line/);
+  assert.match(inquiryText(result), /Studio updates opt-in: No/);
+
+  const optedIn = validateInquiry({ ...valid, marketingOptIn: true });
+  assert.ok(optedIn);
+  assert.equal(optedIn.marketingOptIn, true);
+  assert.match(inquiryText(optedIn), /Studio updates opt-in: Yes/);
+
+  const autoReply = inquiryAutoReplyText(result);
+  assert.equal(autoReplySubject, "We received your project inquiry, Gamoventure");
+  assert.match(autoReply, /Hi Visitor,/);
+  assert.match(autoReply, /two business days/);
+  assert.match(autoReply, /hello@gamoventure\.in/);
 });
 
-test("rejects missing consent, invalid addresses, header injection and oversized values", () => {
-  for (const change of [{ consent: false }, { email: "invalid" }, { email: "a@example.com,b@example.com" }, { name: "Visitor\r\nBcc: other@example.com" }, { need: "a".repeat(5001) }, { name: 123 }, { business: " " }, { contactMethod: "Unsupported" }]) {
+test("rejects missing consent, invalid addresses, header injection, bad opt-in type, and oversized values", () => {
+  for (const change of [{ consent: false }, { marketingOptIn: "yes" }, { email: "invalid" }, { email: "a@example.com,b@example.com" }, { name: "Visitor\r\nBcc: other@example.com" }, { need: "a".repeat(5001) }, { name: 123 }, { business: " " }, { contactMethod: "Unsupported" }]) {
     assert.equal(validateInquiry({ ...valid, ...change }), null);
   }
   for (const value of [null, [], "bad", {}]) assert.equal(validateInquiry(value), null);

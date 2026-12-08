@@ -1,23 +1,42 @@
 import Link from "next/link";
+import { whatsappLink } from "./siteContent";
 
 type ContactCTAProps = {
   eyebrow?: string;
   title?: string;
+  body?: string;
+  ctaLabel?: string;
+  whatsappPrefill?: string;
 };
 
 export function ContactCTA({
-  eyebrow = "Bring us the challenge",
-  title = "You do not need a finished specification to start.",
+  eyebrow,
+  title = "Bring the rough idea. We will shape the brand and build the presence.",
+  body = "Tell us whether you need brand identity from scratch, a flagship website, studio visuals, or ongoing social presence. We reply within two business days with clear next steps.",
+  ctaLabel = "Start a project",
+  whatsappPrefill,
 }: ContactCTAProps) {
   return (
     <section className="chapter closing-chapter">
       <div className="page-shell closing-panel reveal-block">
         <div>
-          <p className="eyebrow">{eyebrow}</p>
+          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
           <h2>{title}</h2>
-          <p>Bring us the problem, the bottleneck, or the idea. We’ll help define what should be built.</p>
+          <p>{body}</p>
         </div>
-        <Link className="button button-light" href="/contact">Discuss your project <span aria-hidden="true">↗</span></Link>
+        <div className="closing-actions">
+          <Link className="button button-light" href="/contact">
+            {ctaLabel} <span aria-hidden="true">↗</span>
+          </Link>
+          <a
+            className="text-link closing-whatsapp"
+            href={whatsappLink(whatsappPrefill)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Or message on WhatsApp <i aria-hidden="true">↗</i>
+          </a>
+        </div>
       </div>
     </section>
   );

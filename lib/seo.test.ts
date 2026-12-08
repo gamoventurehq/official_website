@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   breadcrumbJsonLd,
+  creativeWorkJsonLd,
   faqJsonLd,
+  offerCatalogJsonLd,
   organization,
   pageMetadata,
   productionOrigin,
@@ -24,10 +26,14 @@ test("site origins normalize hostnames and reject invalid configuration", () => 
 });
 
 test("each page gets its own canonical and complete social preview", () => {
-  const metadata = pageMetadata("/work/egg-express-pos", "Egg Express POS", "Restaurant operations", "/images/egg-express/pos-showcase-poster.jpg");
+  const metadata = pageMetadata(
+    "/work",
+    "Selected Client Work",
+    "Explore brand identities and custom websites built by Gamoventure for client businesses.",
+  );
   const origin = resolveSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-  assert.equal(metadata.alternates?.canonical, `${origin}/work/egg-express-pos`);
-  assert.equal(metadata.openGraph?.title, "Egg Express POS | Gamoventure");
+  assert.equal(metadata.alternates?.canonical, `${origin}/work`);
+  assert.equal(metadata.openGraph?.title, "Selected Client Work | Gamoventure");
   assert.ok(metadata.openGraph?.images);
   assert.equal(organization.sameAs[0], "https://www.linkedin.com/company/gamoventure");
   assert.equal(website.publisher["@id"], `${origin}/#organization`);
@@ -36,21 +42,41 @@ test("each page gets its own canonical and complete social preview", () => {
 test("structured data helpers emit valid schema objects and escape angle brackets", () => {
   const crumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Capabilities", path: "/capabilities" },
-    { name: "Business Websites & Customer Portals" },
+    { name: "Work" },
   ]);
-  assert.equal(crumbs.itemListElement.length, 3);
+  assert.equal(crumbs.itemListElement.length, 2);
   assert.ok("item" in crumbs.itemListElement[0]);
-  assert.ok(!("item" in crumbs.itemListElement[2]));
-
-  const svc = serviceJsonLd({
-    slug: "business-websites",
-    title: "Business Websites & Customer Portals",
-    description: "Defined packages",
-    offers: [{ name: "Business Website", priceInr: "10000", description: "Up to 5 pages" }],
-  });
-  assert.equal(svc.hasOfferCatalog?.itemListElement[0].priceCurrency, "INR");
+  assert.ok(!("item" in crumbs.itemListElement[1]));
 
   const faq = faqJsonLd([{ question: "How fast?", answer: "5 < 10 days" }]);
   assert.ok(!serializeJsonLd(faq).includes("<"));
+
+  const service = serviceJsonLd({
+    name: "Brand identity",
+    serviceType: "Brand identity design",
+    description: "Complete brand identities built from scratch in up to two weeks.",
+    path: "/capabilities/brand-identity",
+  });
+  assert.equal(service["@type"], "Service");
+  assert.ok(service.url.endsWith("/capabilities/brand-identity"));
+
+  const catalog = offerCatalogJsonLd([
+    {
+      name: "Brand identity",
+      description: "Visual identities built from scratch.",
+      path: "/capabilities/brand-identity",
+    },
+  ]);
+  assert.equal(catalog["@type"], "OfferCatalog");
+  assert.equal(catalog.itemListElement.length, 1);
+
+  const work = creativeWorkJsonLd({
+    name: "KarmaRise D Global",
+    description: "Brand identity and website.",
+    path: "/work/karmarise-d-global",
+    liveUrl: "https://karmarisedglobal.com",
+    keywords: ["Brand identity from scratch", "Flagship brand site"],
+  });
+  assert.equal(work["@type"], "CreativeWork");
+  assert.equal(work.sameAs[0], "https://karmarisedglobal.com");
 });

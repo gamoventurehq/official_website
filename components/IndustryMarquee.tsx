@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { industries } from "./siteContent";
+import { studioMediums } from "./siteContent";
 
-type Industry = (typeof industries)[number];
+type StudioMedium = (typeof studioMediums)[number];
 
-function IndustrySymbol({ industry }: { industry: Industry }) {
+function MediumSymbol({ medium }: { medium: StudioMedium }) {
   const commonProps = {
     className: "industry-marquee-symbol",
     viewBox: "0 0 32 32",
@@ -17,32 +17,35 @@ function IndustrySymbol({ industry }: { industry: Industry }) {
     "aria-hidden": true,
   };
 
-  switch (industry) {
-    case "Food, Hospitality & Retail":
+  switch (medium) {
+    case "Brand Identity Systems":
       return (
         <svg {...commonProps}>
-          <path d="M7 22h18M9 19a7 7 0 0 1 14 0M16 9v3M13 22h6" />
+          <polygon points="16 5 27 16 16 27 5 16" />
+          <circle cx="16" cy="16" r="3" />
         </svg>
       );
-    case "Professional & Local Services":
+    case "Flagship Websites & Motion":
       return (
         <svg {...commonProps}>
-          <path d="M7 11h18v13H7zM12 11V8h8v3M7 16c5 3 13 3 18 0M15 16h2" />
+          <rect x="5" y="7" width="22" height="18" />
+          <path d="M5 12h22M12 12v13" />
         </svg>
       );
-    case "Healthcare & Business Operations":
+    case "Photo Shoots & AI Visuals":
       return (
         <svg {...commonProps}>
-          <circle cx="16" cy="16" r="11" />
-          <path d="M6 17h5l2-5 4 10 3-6h6" />
+          <rect x="5" y="9" width="22" height="16" />
+          <circle cx="16" cy="17" r="4.5" />
+          <path d="M11 9l2-3h6l2 3" />
         </svg>
       );
-    case "Logistics, Agencies & Growing Enterprises":
+    case "Instagram & LinkedIn Presence":
       return (
         <svg {...commonProps}>
-          <circle cx="8" cy="23" r="2" />
-          <circle cx="24" cy="9" r="2" />
-          <path d="M10 23c8 0 4-14 12-14M18 6h6v6" />
+          <path d="M6 21c4-9 8 5 12-5s6 3 8-4" />
+          <circle cx="11" cy="10" r="2" />
+          <circle cx="22" cy="22" r="2" />
         </svg>
       );
   }
@@ -50,24 +53,24 @@ function IndustrySymbol({ industry }: { industry: Industry }) {
 
 export function IndustryMarquee() {
   const [paused, setPaused] = useState(false);
-  const repeatedIndustries = [...industries, ...industries];
+  const repeatedMediums = [...studioMediums, ...studioMediums];
 
   return (
-    <div className="industry-marquee" role="region" aria-label="Industries we can work with">
+    <div className="industry-marquee" role="region" aria-label="What Gamoventure builds">
       <button className="industry-marquee-toggle" type="button" aria-label={paused ? "Resume scrolling" : "Pause scrolling"} title={paused ? "Resume scrolling" : "Pause scrolling"} aria-pressed={paused} onClick={() => setPaused(!paused)}>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {paused ? <path d="m8 5 11 7-11 7V5Z" /> : <><path d="M8 5v14" /><path d="M16 5v14" /></>}
         </svg>
       </button>
       <div className="industry-marquee-window"><div className="industry-marquee-track" style={{ animationPlayState: paused ? "paused" : "running" }}>
-        {repeatedIndustries.map((industry, index) => (
+        {repeatedMediums.map((medium, index) => (
           <span
             className="industry-marquee-item"
-            key={`${industry}-${index}`}
-            aria-hidden={index >= industries.length ? true : undefined}
+            key={`${medium}-${index}`}
+            aria-hidden={index >= studioMediums.length ? true : undefined}
           >
-            <IndustrySymbol industry={industry} />
-            <strong>{industry}</strong>
+            <MediumSymbol medium={medium} />
+            <strong>{medium}</strong>
             <i className="industry-marquee-separator" aria-hidden="true" />
           </span>
         ))}
