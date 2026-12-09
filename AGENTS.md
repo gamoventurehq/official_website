@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This repository is the official website for **Gamoventure** (`https://www.gamoventure.in`), an independent brand, web, and visual studio built with Next.js 16 App Router, React 19, TypeScript, GSAP (`ScrollTrigger`), custom WebGL shaders, and Cloudflare Workers (`vinext`).
+This repository is the official website for **Gamoventure** (`https://www.gamoventure.in`), an independent brand, web, and visual studio built with Next.js 16 App Router, React 19, TypeScript, GSAP, custom WebGL shaders, and Cloudflare Workers (`vinext`).
 
 - `app/` — App Router pages, metadata, `globals.css`, and the `/api/contact` Cloudflare Turnstile + Resend endpoint.
 - `components/` — Reusable UI and procedural motion modules (`SiteParticleField.tsx`, `HeroWordmark.tsx`, `ClientWorkPortal.tsx`, `WorkShowcaseIndex.tsx`, `CaseWalkthroughVideo.tsx`, `useShowcaseMedia.ts`, `PortfolioMotion.tsx`, `BrandMark.tsx`, `ArrowIcon.tsx`, `siteContent.ts`).

@@ -2,7 +2,7 @@
 
 import { useLayoutEffect } from "react";
 
-export type BackdropRouteState = {
+type BackdropRouteState = {
   voidText?: string;
 };
 
@@ -15,7 +15,7 @@ export function getBackdropRouteState(): BackdropRouteState {
   return currentBackdropState;
 }
 
-export function setBackdropRouteState(next: BackdropRouteState): void {
+function setBackdropRouteState(next: BackdropRouteState): void {
   const normalizedVoid = next.voidText?.trim() || undefined;
   if (currentBackdropState.voidText === normalizedVoid) {
     // Still notify on route transitions so hero/scroll metrics re-sync cleanly.

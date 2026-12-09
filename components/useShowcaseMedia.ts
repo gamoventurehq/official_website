@@ -17,7 +17,7 @@ export function useMediaQuery(query: string): boolean {
 
 const subscribeHydrated = () => () => {};
 
-export function useHydrated(): boolean {
+function useHydrated(): boolean {
   return useSyncExternalStore(
     subscribeHydrated,
     () => true,

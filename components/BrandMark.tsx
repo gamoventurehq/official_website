@@ -6,7 +6,7 @@ import {
   HEPTAGON_SECONDARY_POINTS,
 } from "@/lib/brand-mark";
 
-export type BrandMarkVariant = "nav" | "footer" | "display";
+type BrandMarkVariant = "nav" | "footer" | "display";
 
 type BrandMarkProps = {
   variant?: BrandMarkVariant;

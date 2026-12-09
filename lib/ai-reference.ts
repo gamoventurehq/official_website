@@ -218,7 +218,7 @@ export const aiReferenceWorks: readonly AiReferenceWork[] = [
 export const aiReferenceOriginals =
   "Alongside client work, Gamoventure builds and publishes interactive browser studies, WebGL shaders, and motion prototypes to keep pushing visual and technical craft.";
 
-export const aiReferenceContactNote =
+const aiReferenceContactNote =
   "https://www.gamoventure.in/contact (response target within two business days; all engagements custom-scoped after an initial conversation).";
 
 export const aiReferenceFaqs: readonly FaqItem[] = [

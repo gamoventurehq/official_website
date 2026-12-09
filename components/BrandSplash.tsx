@@ -1,6 +1,5 @@
 "use client";
 
-import type gsap from "gsap";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { claimAutomaticSplash } from "../lib/splash-policy";
 import { BrandMark } from "./BrandMark";
