@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <polygon
+    points="69.09,10.36 92.9,40.21 84.4,77.43 50,94 15.6,77.43 7.1,40.21 30.91,10.36"
+    stroke="#FF9666"
+    stroke-width="2.1"
+    stroke-linejoin="miter"
+    opacity="0.62"
+  />
+  <polygon
+    points="50,6 84.4,22.57 92.9,59.79 69.09,89.64 30.91,89.64 7.1,59.79 15.6,22.57"
+    stroke="#FF9666"
+    stroke-width="2.2"
+    stroke-linejoin="miter"
+  />
+  <path
+    d="M 50 50 L 32.32 32.32 L 67.68 32.32 Z M 50 50 L 32.32 67.68 L 67.68 67.68 Z M 50 50 L 50 25 L 25 50 Z M 50 50 L 75 50 L 50 75 Z"
+    stroke="#FF9666"
+    stroke-width="2.45"
+    stroke-linejoin="miter"
+  />
+  <circle cx="50" cy="50" r="2.2" fill="#FF9666" />
+</svg>

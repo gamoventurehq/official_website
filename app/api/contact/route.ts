@@ -185,7 +185,7 @@ export async function POST(request: Request) {
 
   const requestUrl = new URL(request.url);
   if (request.headers.get("origin") !== requestUrl.origin) {
-    return reply("Please submit from the Gamoventure website.", 403);
+    return reply("Submit from the Gamoventure website.", 403);
   }
   if (!request.headers.get("content-type")?.startsWith("application/json")) {
     return reply("Invalid submission format.", 415);
@@ -193,11 +193,11 @@ export async function POST(request: Request) {
 
   const clientIp = extractClientIp(request);
   if (await rateLimited(clientIp)) {
-    return reply("Too many attempts. Please wait ten minutes or email us directly.", 429);
+    return reply("Too many attempts. Wait ten minutes or email us directly.", 429);
   }
 
   const reader = request.body?.getReader();
-  if (!reader) return reply("Please complete the form.", 400);
+  if (!reader) return reply("Complete the form before submitting.", 400);
 
   let size = 0;
   let body = "";
@@ -209,13 +209,13 @@ export async function POST(request: Request) {
       size += chunk.value.byteLength;
       if (size > maxBodyBytes) {
         await reader.cancel();
-        return reply("Your inquiry is too long. Please shorten it.", 413);
+        return reply("Your inquiry is too long. Shorten the message and try again.", 413);
       }
       body += decoder.decode(chunk.value, { stream: true });
     }
     body += decoder.decode();
   } catch {
-    return reply("We could not read your submission. Please try again.", 400);
+    return reply("Unable to read your submission. Try again.", 400);
   }
 
   let data: unknown;
@@ -226,12 +226,12 @@ export async function POST(request: Request) {
   }
 
   if (isRecord(data) && data.website) {
-    return reply("Unable to submit this inquiry. Please email us directly.", 400);
+    return reply("Unable to submit this inquiry. Email us directly.", 400);
   }
 
   const inquiry = validateInquiry(data);
   if (!inquiry) {
-    return reply("Please check your details and confirm your consent.", 400);
+    return reply("Check your details and confirm your consent.", 400);
   }
 
   const resendApiKey = process.env.RESEND_API_KEY?.trim();
@@ -243,12 +243,12 @@ export async function POST(request: Request) {
     !resendFromEmail ||
     !turnstileSecret
   ) {
-    return reply(`Online submission is not available yet. Please email ${contact.email}.`, 503);
+    return reply(`Online submission is not available yet. Email ${contact.email}.`, 503);
   }
 
   const rawToken = isRecord(data) ? data["cf-turnstile-response"] : undefined;
   if (typeof rawToken !== "string" || rawToken.length === 0 || rawToken.length > 2048) {
-    return reply("Verification failed. Please complete the security check and try again.", 403);
+    return reply("Verification failed. Complete the security check and try again.", 403);
   }
 
   const verified = await verifyTurnstileToken({
@@ -258,7 +258,7 @@ export async function POST(request: Request) {
     allowedHostnames: resolveAllowedHostnames(requestUrl),
   });
   if (!verified) {
-    return reply("Verification failed. Please complete the security check and try again.", 403);
+    return reply("Verification failed. Complete the security check and try again.", 403);
   }
 
   const primary = await sendResendEmail({
@@ -276,7 +276,7 @@ export async function POST(request: Request) {
 
   if (!primary.ok) {
     console.error("Contact delivery failed", { requestId, category: primary.category });
-    return reply(`We could not confirm delivery. Please email ${contact.email} before submitting again.`, 502);
+    return reply(`Unable to confirm delivery. Email ${contact.email} before submitting again.`, 502);
   }
 
   // Secondary actions (visitor auto-reply and optional audience sync) never fail an already-delivered inquiry.

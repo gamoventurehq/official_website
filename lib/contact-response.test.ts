@@ -15,5 +15,5 @@ test("never exposes non-JSON responses or arbitrary provider errors", async () =
     assert.equal(await contactResponseMessage(new Response("<html>Private proxy details</html>", { status })), deliveryUnconfirmedMessage);
   }
   assert.equal(await contactResponseMessage(Response.json({ error: "Private provider details" }, { status: 502 })), deliveryUnconfirmedMessage);
-  assert.equal(await contactResponseMessage(Response.json({ error: "Private provider details" }, { status: 429 })), "Too many attempts. Please wait ten minutes or email us directly.");
+  assert.equal(await contactResponseMessage(Response.json({ error: "Private provider details" }, { status: 429 })), "Too many attempts. Wait ten minutes or email hello@gamoventure.in directly.");
 });

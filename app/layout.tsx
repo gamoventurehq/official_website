@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
-import { Megrim, Outfit } from "next/font/google";
+import { Suspense } from "react";
+import { DM_Sans, Megrim, Space_Grotesk } from "next/font/google";
 import { JsonLd } from "@/components/JsonLd";
+import { RouteTransitionBar } from "@/components/RouteTransitionBar";
+import { SiteParticleField } from "@/components/SiteParticleField";
 import { isPreview, organization, siteOrigin, website } from "@/lib/seo";
 import "./globals.css";
 
-const outfit = Outfit({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  variable: "--font-outfit",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -30,6 +40,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
+      { url: "/logos/brand-mark.svg", type: "image/svg+xml" },
       { url: "/logos/symbol.png", type: "image/png" },
     ],
   },
@@ -49,12 +60,26 @@ export const metadata: Metadata = {
   },
 };
 
+const splashGateScript = `(function(){try{document.documentElement.dataset.js="true";if(location.pathname==="/"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("gamoventure:splash-seen")){document.documentElement.dataset.splashGate="pending";window.setTimeout(function(){if(document.documentElement.dataset.splashGate==="pending"){delete document.documentElement.dataset.splashGate;}},2500);}}catch(e){}})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${outfit.variable} ${megrim.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${megrim.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: splashGateScript }} />
+      </head>
       <body>
         <JsonLd data={organization} />
         <JsonLd data={website} />
+        <SiteParticleField />
+        <Suspense fallback={null}>
+          <RouteTransitionBar />
+        </Suspense>
         {children}
       </body>
     </html>

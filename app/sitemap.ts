@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contact", lastModified: siteLastUpdated },
     { path: "/privacy", lastModified: privacyEffectiveDate },
     { path: "/terms", lastModified: termsEffectiveDate },
+    { path: "/for-ai", lastModified: siteLastUpdated },
   ];
 
   return entries.map(({ path, lastModified }) => ({

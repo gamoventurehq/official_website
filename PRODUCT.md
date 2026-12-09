@@ -24,7 +24,7 @@ Gamoventure is an independent, remote-first brand, web, and visual studio based 
 
 - Built on Next.js App Router, React, TypeScript, GSAP (`ScrollTrigger`), and custom WebGL shaders.
 - Inquiry delivery runs through Cloudflare Workers, Cloudflare Turnstile, Resend, and Hostinger Email (`hello@gamoventure.in`), with zero advertising or analytics cookies.
-- Visitors evaluate the site across desktop monitors, laptops, tablets, and mobile phones, inspecting both live studio motion and embedded live client websites (`/work` and `/work/[slug]`).
+- Visitors evaluate the site across desktop monitors, laptops, tablets, and mobile phones, experiencing frameless silent showcase videos with pause controls and reduced-motion poster fallbacks (for AlmaRise D Brand and KarmaRise D Global) alongside Shree Maruti Transport Service's panoramic showcase across `/`, `/work`, and `/work/[slug]`.
 
 ## Capabilities and Constraints
 
@@ -50,7 +50,7 @@ Gamoventure is an independent, remote-first brand, web, and visual studio based 
 - **Selected client portfolio (`components/siteContent.ts`):**
   1. **KarmaRise D Global** (`/work/karmarise-d-global` | `https://karmarisedglobal.com`): Brand identity from scratch and cross-border manufacturing website connecting European boutiques and retail brands with Indian manufacturing units and artisan collectives.
   2. **AlmaRise D Brand** (`/work/almarise-d-brand` | `https://almarisedbrand.com`): Brand identity from scratch and editorial brand site for an India-to-Europe craft label focused on upcycled textiles, organic plant-waste fabrics, and home decor.
-  3. **Shree Maruti Transport Services** (`/work/shree-maruti-transport` | `https://shreemarutitransport.in`): Brand identity from scratch and multi-page corporate website with structured transport inquiry flows for a chemical and liquid cargo operator in Bhiwandi, Maharashtra.
+  3. **Shree Maruti Transport Service** (`/work/shree-maruti-transport` | `https://www.shreemarutitransportservice.in/`): Brand identity from scratch and multi-page corporate website with structured transport inquiry flows for a chemical and liquid cargo operator in Bhiwandi, Maharashtra.
 - **Machine-readable studio references:** `public/llms.txt`, `public/llms-full.txt`, `public/pricing.md`, and JSON-LD structured data (`Organization`, `WebSite`, `BreadcrumbList`, `OfferCatalog`, `Service`, `CreativeWork`, `FAQPage`).
 - **Explicit absences (never fabricate):** No public client partnership labels until approved, no unverified quantitative client conversion/revenue metrics, no fabricated testimonials, and no fixed pricing packages.
 

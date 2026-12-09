@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T18:10:00Z",
+  "title": "Design System: Gamoventure",
+  "extensions": {
+    "colorMeta": {
+      "espresso-ink": {
+        "role": "primary",
+        "displayName": "Espresso Ink",
+        "canonical": "#140A06",
+        "tonalRamp": ["#140A06", "#26130B", "#3D1F12", "#592D1B", "#7A422B", "#A36349", "#CCA08E", "#EFE0DA"]
+      },
+      "deep-ember": {
+        "role": "primary",
+        "displayName": "Deep Ember",
+        "canonical": "#6E250B",
+        "tonalRamp": ["#240B03", "#471706", "#6E250B", "#963412", "#BD4920", "#DC6F48", "#EEA388", "#F9DDD3"]
+      },
+      "burnt-terracotta": {
+        "role": "primary",
+        "displayName": "Burnt Terracotta",
+        "canonical": "#B84516",
+        "tonalRamp": ["#290E04", "#541E09", "#853010", "#B84516", "#DA5D2A", "#E98359", "#F3B196", "#FBE3D9"]
+      },
+      "coral-ember": {
+        "role": "primary",
+        "displayName": "Coral Ember",
+        "canonical": "#FF764D",
+        "tonalRamp": ["#2E1007", "#5E210F", "#99361A", "#D44E28", "#FF764D", "#FF9878", "#FFBDA8", "#FFE6DE"]
+      },
+      "brand-orange": {
+        "role": "primary",
+        "displayName": "Brand Orange",
+        "canonical": "#FF9666",
+        "tonalRamp": ["#2E150A", "#5C2A14", "#944622", "#CC6435", "#FF9666", "#FFB08C", "#FFCCB5", "#FFECE3"]
+      },
+      "golden-apricot": {
+        "role": "primary",
+        "displayName": "Golden Apricot",
+        "canonical": "#FFB36B",
+        "tonalRamp": ["#2E1B09", "#5C3713", "#945920", "#CC7E33", "#FFB36B", "#FFC48C", "#FFD9B5", "#FFF0E3"]
+      },
+      "soft-amber-cream": {
+        "role": "primary",
+        "displayName": "Soft Amber Cream",
+        "canonical": "#FFDAA6",
+        "tonalRamp": ["#2B1F0E", "#573E1D", "#8A632F", "#BD8A46", "#E5B36E", "#FFDAA6", "#FFE6C4", "#FFF5E8"]
+      },
+      "deep-slate-petrol": {
+        "role": "secondary",
+        "displayName": "Deep Slate Petrol",
+        "canonical": "#072A36",
+        "tonalRamp": ["#072A36", "#0B3E4F", "#12566D", "#1E708C", "#358BA8", "#5FA8C0", "#97C8D8", "#DAEBF1"]
+      },
+      "prussian-teal": {
+        "role": "secondary",
+        "displayName": "Prussian Teal",
+        "canonical": "#0B4C5F",
+        "tonalRamp": ["#062630", "#0B4C5F", "#126880", "#1E85A1", "#38A0BC", "#66B9CF", "#9ED4E2", "#DCF0F5"]
+      },
+      "muted-steel-cyan": {
+        "role": "secondary",
+        "displayName": "Muted Steel Cyan",
+        "canonical": "#2A7B8E",
+        "tonalRamp": ["#09252C", "#124552", "#1D6070", "#2A7B8E", "#4596A9", "#6EB1C0", "#A3CFD9", "#DFEFF3"]
+      },
+      "cool-mist-teal": {
+        "role": "secondary",
+        "displayName": "Cool Mist Blue-Teal",
+        "canonical": "#9AC7D1",
+        "tonalRamp": ["#0D2429", "#1B444D", "#2D6773", "#448B99", "#6AB0BE", "#9AC7D1", "#C1DEE4", "#E8F3F6"]
+      },
+      "paper-bright": {
+        "role": "neutral",
+        "displayName": "Paper Bright",
+        "canonical": "#FBFAF7",
+        "tonalRamp": ["#1C1A17", "#38352F", "#57524A", "#787268", "#9C968B", "#C2BDB3", "#E3DFD8", "#FBFAF7"]
+      },
+      "warm-paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#F1EEE8",
+        "tonalRamp": ["#1A1815", "#36322C", "#544E46", "#756E63", "#999184", "#BEB7AC", "#DDD8CE", "#F1EEE8"]
+      },
+      "warm-stone": {
+        "role": "neutral",
+        "displayName": "Warm Stone",
+        "canonical": "#B9AFA2",
+        "tonalRamp": ["#1C1916", "#38332D", "#574F46", "#786E62", "#998E80", "#B9AFA2", "#D6CFC6", "#EFECE8"]
+      },
+      "obsidian-veil": {
+        "role": "neutral",
+        "displayName": "Obsidian Glass Veil",
+        "canonical": "rgba(20, 10, 6, 0.78)",
+        "tonalRamp": ["#140A06", "#1F120D", "#2E1C15", "#422A21", "#5C3E33", "#826155", "#B3998F", "#E6DAD6"]
+      },
+      "obsidian-scrim": {
+        "role": "neutral",
+        "displayName": "Obsidian Nav Scrim",
+        "canonical": "rgba(20, 10, 6, 0.88)",
+        "tonalRamp": ["#100704", "#1A0E09", "#291811", "#3D251C", "#57392E", "#7D5C50", "#B0968C", "#E5D9D5"]
+      },
+      "hairline-dark": {
+        "role": "neutral",
+        "displayName": "Warm Hairline",
+        "canonical": "rgba(241, 238, 232, 0.14)",
+        "tonalRamp": ["#211E1B", "#36322D", "#4D4740", "#696158", "#877E73", "#A89F94", "#CBC4BA", "#F1EEE8"]
+      },
+      "hairline-ember": {
+        "role": "primary",
+        "displayName": "Ember Hairline",
+        "canonical": "rgba(255, 150, 102, 0.28)",
+        "tonalRamp": ["#2B150B", "#4A2413", "#70371E", "#994D2B", "#C76940", "#EB895E", "#FFB28F", "#FFE2D4"]
+      },
+      "hairline-petrol": {
+        "role": "secondary",
+        "displayName": "Petrol Hairline",
+        "canonical": "rgba(154, 199, 209, 0.26)",
+        "tonalRamp": ["#0B2126", "#163B44", "#245A66", "#377B8A", "#569DAD", "#80BECB", "#B3DCE4", "#E5F3F6"]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Studio Wordmark (Megrim)",
+        "purpose": "Used exclusively for the uppercase GAMOVENTURE banner particle assembly, splash lockup, and footer wordmark."
+      },
+      "display": {
+        "displayName": "Display Statement (Space Grotesk Regular)",
+        "purpose": "Interior route h1 headlines and flagship thesis statements."
+      },
+      "headline": {
+        "displayName": "Chapter Headline (Space Grotesk)",
+        "purpose": "Primary section h2 headings opening every content chapter directly without uppercase eyebrow kickers."
+      },
+      "title": {
+        "displayName": "Card & Feature Title (Space Grotesk Medium)",
+        "purpose": "Client work h3 headings, capability bento titles, and studio principle headings."
+      },
+      "body": {
+        "displayName": "Editorial Body (DM Sans)",
+        "purpose": "Narrative paragraphs, project summaries, FAQ answers, and legal prose capped at 60ch."
+      },
+      "label": {
+        "displayName": "Architectural Metadata Label (DM Sans SemiBold)",
+        "purpose": "Procedural step counters (01 / 03), status lines, deliverable chips, and footer column headers (>= 12px)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting-flat",
+        "value": "none",
+        "purpose": "All resting cards, forms, bento grids, and process stacks use zero box-shadow."
+      },
+      {
+        "name": "wordmark-legibility-halo",
+        "value": "drop-shadow(0 6px 24px rgba(20, 10, 6, 0.88)) drop-shadow(0 0 42px rgba(20, 10, 6, 0.55))",
+        "purpose": "Optical separation behind the floating HeroWordmark particle canvas over bright Voronoi ridges."
+      },
+      {
+        "name": "emblem-ambient-glow",
+        "value": "drop-shadow(0 0 10px rgba(255, 118, 77, 0.32))",
+        "purpose": "Subtle warm halo on the 36x36 studio emblem inside the circular navbar plate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-expo-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary studio deceleration curve for card hover lifts, splash docking, and media scaling."
+      },
+      {
+        "name": "ease-stroke-a",
+        "value": "cubic-bezier(0.22, 0, 0.34, 1)",
+        "purpose": "Primary diagonal cross-hatch LUT curve in the SiteParticleField composite shader."
+      },
+      {
+        "name": "ease-stroke-b",
+        "value": "cubic-bezier(0.42, 0, 0.2, 1)",
+        "purpose": "Counter-diagonal cross-hatch LUT curve in the SiteParticleField composite shader."
+      },
+      {
+        "name": "duration-micro",
+        "value": "220ms",
+        "purpose": "Immediate hover color, underline, arrow translation, and border feedback."
+      },
+      {
+        "name": "duration-surface",
+        "value": "500ms",
+        "purpose": "Tactile surface background transitions on capability and contrast cards."
+      },
+      {
+        "name": "duration-reveal",
+        "value": "900ms",
+        "purpose": "Scroll-triggered GSAP block entrances and showcase media scaling."
+      }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "620px" },
+      { "name": "tablet", "value": "900px" },
+      { "name": "work-grid", "value": "1040px" },
+      { "name": "hero-split", "value": "1100px" },
+      { "name": "page-shell", "value": "1440px" },
+      { "name": "hero-shell", "value": "1680px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Light Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast primary studio CTA with sharp 0px corners, Golden Apricot hover warmth, and an inline 1.6px-stroke SVG arrow.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\"><span>Start a project</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12L12 4M5.5 4H12v6.5\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 54px; padding: 14px 20px; border: 1px solid transparent; border-radius: 0; background: #FBFAF7; color: #140A06; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 300ms ease, background-color 300ms ease; } .ds-btn-primary svg { transition: transform 220ms ease; } .ds-btn-primary:hover { background: #FFB36B; transform: translateY(-3px); } .ds-btn-primary:hover svg { transform: translate(3px, -3px); } .ds-btn-primary:focus-visible { outline: 2px solid #FF9666; outline-offset: 4px; } .ds-btn-primary:active { transform: translateY(-1px); }"
+    },
+    {
+      "name": "Ghost Obsidian Veil Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary glass CTA set over the live procedural WebGL canvas with a 1px warm hairline and blur veil.",
+      "html": "<button class=\"ds-btn-ghost\" type=\"button\"><span>Explore work</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 5.5V12H5.5\"/></svg></button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 54px; padding: 14px 20px; border: 1px solid rgba(241, 238, 232, 0.32); border-radius: 0; background: rgba(20, 10, 6, 0.78); backdrop-filter: blur(8px); color: #FBFAF7; font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; transition: transform 300ms ease, background-color 300ms ease, border-color 300ms ease; } .ds-btn-ghost svg { transition: transform 220ms ease; } .ds-btn-ghost:hover { border-color: #FBFAF7; background: rgba(20, 10, 6, 0.88); transform: translateY(-3px); } .ds-btn-ghost:hover svg { transform: translate(3px, 3px); } .ds-btn-ghost:focus-visible { outline: 2px solid #FF9666; outline-offset: 4px; }"
+    },
+    {
+      "name": "Technical Deliverable Chip",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Sharp 0px metadata tag using the cool Slate-Petrol secondary ramp for technical deliverables and domain highlights.",
+      "html": "<span class=\"ds-chip-petrol\">WebGL shaders &amp; procedural canvas</span>",
+      "css": ".ds-chip-petrol { display: inline-flex; align-items: center; padding: 8px 12px; border: 1px solid rgba(154, 199, 209, 0.26); border-radius: 0; background: rgba(7, 42, 54, 0.56); color: #9AC7D1; font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Obsidian Glass Client Card",
+      "kind": "card",
+      "refersTo": "card-obsidian",
+      "description": "Flat-at-rest translucent obsidian card framed by a 1px hairline over the procedural ink canvas, with Coral Ember live status dot.",
+      "html": "<article class=\"ds-card-obsidian\"><p class=\"ds-status\"><span class=\"ds-dot\" aria-hidden=\"true\"></span>Commissioned website · Cross-border manufacturing</p><h3>KarmaRise D Global</h3><p class=\"ds-summary\">A flagship web presence connecting European boutiques and retail brands with Indian manufacturing units.</p><a class=\"ds-text-link\" href=\"#work\"><span>Visit karmarisedglobal.com</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12L12 4M5.5 4H12v6.5\"/></svg></a></article>",
+      "css": ".ds-card-obsidian { display: flex; flex-direction: column; align-items: flex-start; padding: 36px; border: 1px solid rgba(241, 238, 232, 0.14); border-radius: 0; background: rgba(20, 10, 6, 0.78); backdrop-filter: blur(8px); color: #F1EEE8; font-family: 'DM Sans', sans-serif; transition: background-color 300ms ease; } .ds-card-obsidian:hover { background: rgba(34, 18, 12, 0.88); } .ds-status { display: flex; align-items: center; gap: 10px; margin: 0; color: #FFB36B; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; } .ds-dot { width: 7px; height: 7px; border-radius: 999px; background: #FF764D; box-shadow: 0 0 0 5px rgba(255, 118, 77, 0.16); } .ds-card-obsidian h3 { margin: 24px 0 14px; color: #FBFAF7; font-family: 'Space Grotesk', sans-serif; font-size: 2.1rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; } .ds-summary { margin: 0 0 28px; max-width: 52ch; color: rgba(241, 238, 232, 0.82); font-size: 1rem; line-height: 1.65; } .ds-text-link { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #FBFAF7; font-size: 0.92rem; font-weight: 600; text-decoration: none; } .ds-text-link svg { transition: transform 220ms ease; } .ds-text-link:hover { color: #FF9666; } .ds-text-link:hover svg { transform: translate(4px, -4px); } .ds-text-link:focus-visible { outline: 2px solid #FF9666; outline-offset: 4px; }"
+    },
+    {
+      "name": "Slate-Petrol Contrast Card",
+      "kind": "card",
+      "refersTo": "card-petrol",
+      "description": "Cool architectural contrast card (15% palette weight, replacing retired neon lime) for Web experiments and step-3 procedural milestones.",
+      "html": "<article class=\"ds-card-petrol\"><span class=\"ds-step\">03 / 03</span><h3>Polish and release</h3><p>Before launch, we tune frame rates, asset weight, keyboard navigation, reduced-motion fallbacks, and search metadata.</p></article>",
+      "css": ".ds-card-petrol { display: grid; gap: 18px; padding: 40px; border: 1px solid rgba(154, 199, 209, 0.26); border-radius: 0; background: #072A36; color: #F1EEE8; font-family: 'DM Sans', sans-serif; transition: background-color 400ms ease, transform 500ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-card-petrol:hover { background: #0B4C5F; transform: translateY(-4px); } .ds-step { color: #9AC7D1; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; } .ds-card-petrol h3 { margin: 0; color: #FBFAF7; font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; } .ds-card-petrol p { margin: 0; max-width: 54ch; color: rgba(241, 238, 232, 0.86); font-size: 1.04rem; line-height: 1.68; }"
+    },
+    {
+      "name": "Architectural Underlined Input",
+      "kind": "input",
+      "refersTo": "card-obsidian",
+      "description": "Zero-radius bottom-bordered form input with AA-compliant Warm Stone placeholder and Brand Orange focus ring.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-timeline\">Target window <span>Optional</span></label><input class=\"ds-input\" id=\"ds-timeline\" type=\"text\" placeholder=\"For example, launching next quarter\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 8px; padding: 20px 24px; background: rgba(20, 10, 6, 0.84); font-family: 'DM Sans', sans-serif; } .ds-label { color: #FBFAF7; font-size: 0.78rem; font-weight: 600; } .ds-label span { margin-left: 6px; color: #B9AFA2; font-weight: 400; } .ds-input { width: 100%; min-height: 44px; padding: 12px 0; border: 0; border-bottom: 1px solid rgba(241, 238, 232, 0.28); border-radius: 0; background: transparent; color: #FBFAF7; font-family: inherit; font-size: 1rem; transition: border-color 220ms ease; } .ds-input::placeholder { color: #B9AFA2; opacity: 1; } .ds-input:hover { border-bottom-color: rgba(241, 238, 232, 0.54); } .ds-input:focus-visible { border-bottom-color: #FF9666; outline: 2px solid #FF9666; outline-offset: 4px; }"
+    },
+    {
+      "name": "Scrimmed Studio Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-emblem",
+      "description": "Top navigation bar pairing the circular 48x48 emblem plate with an Obsidian Nav Scrim capsule guaranteeing >= 4.5:1 AA link contrast over bright WebGL particles.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a class=\"ds-emblem\" href=\"#home\" aria-label=\"Gamoventure home\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 32 32\" fill=\"none\" stroke=\"#FF9666\" stroke-width=\"1.8\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"16\" r=\"11\"/><path d=\"M19.5 12.5A5 5 0 1 0 21 16h-5\"/></svg></a><div class=\"ds-nav-pill\"><a href=\"#practice\" aria-current=\"page\">Practice</a><a href=\"#work\">Work</a><a href=\"#about\">About</a></div><a class=\"ds-nav-cta\" href=\"#contact\"><span>Start a project</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12L12 4M5.5 4H12v6.5\"/></svg></a></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; min-height: 84px; padding: 12px 20px; border-bottom: 1px solid rgba(241, 238, 232, 0.14); background: rgba(20, 10, 6, 0.42); font-family: 'DM Sans', sans-serif; } .ds-emblem { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid rgba(255, 150, 102, 0.28); border-radius: 999px; background: rgba(20, 10, 6, 0.88); backdrop-filter: blur(8px); transition: border-color 220ms ease, transform 220ms ease; } .ds-emblem:hover { border-color: #FF9666; transform: scale(1.04); } .ds-emblem:focus-visible, .ds-nav-pill a:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid #FF9666; outline-offset: 4px; } .ds-nav-pill { display: inline-flex; align-items: center; gap: 24px; padding: 0 20px; border: 1px solid rgba(241, 238, 232, 0.14); background: rgba(20, 10, 6, 0.88); backdrop-filter: blur(10px); } .ds-nav-pill a { display: inline-flex; align-items: center; min-height: 44px; color: #FBFAF7; font-size: 0.82rem; font-weight: 500; text-decoration: none; border-bottom: 2px solid transparent; transition: color 220ms ease, border-color 220ms ease; } .ds-nav-pill a[aria-current='page'] { border-bottom-color: #FF9666; } .ds-nav-pill a:hover { color: #FFB36B; } .ds-nav-cta { justify-self: end; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid rgba(241, 238, 232, 0.18); background: rgba(20, 10, 6, 0.88); color: #FBFAF7; font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: border-color 220ms ease; } .ds-nav-cta:hover { border-color: #FF9666; }"
+    },
+    {
+      "name": "Live Site Viewport Chrome",
+      "kind": "custom",
+      "refersTo": "card-petrol",
+      "description": "Interactive commissioned-site browser header using Deep Slate Petrol and Prussian Teal controls with 44px touch targets.",
+      "html": "<div class=\"ds-viewport-bar\"><span class=\"ds-address\"><i class=\"ds-live-dot\" aria-hidden=\"true\"></i>karmarisedglobal.com</span><div class=\"ds-actions\"><button class=\"ds-toggle\" type=\"button\" aria-pressed=\"true\">Lock scroll</button><a class=\"ds-open\" href=\"#open\"><span>Open</span><svg width=\"13\" height=\"13\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12L12 4M5.5 4H12v6.5\"/></svg></a></div></div>",
+      "css": ".ds-viewport-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border: 1px solid rgba(154, 199, 209, 0.26); background: #072A36; color: #F1EEE8; font-family: 'DM Sans', sans-serif; font-size: 0.78rem; } .ds-address { display: inline-flex; align-items: center; gap: 8px; color: #9AC7D1; } .ds-live-dot { width: 6px; height: 6px; border-radius: 999px; background: #FF764D; } .ds-actions { display: inline-flex; align-items: center; gap: 8px; } .ds-toggle, .ds-open { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border: 1px solid rgba(154, 199, 209, 0.26); border-radius: 0; background: transparent; color: #FBFAF7; font-family: inherit; font-size: 0.76rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color 220ms ease, border-color 220ms ease; } .ds-toggle[aria-pressed='true'] { border-color: #2A7B8E; background: #0B4C5F; color: #FBFAF7; } .ds-toggle:hover, .ds-open:hover { border-color: #9AC7D1; background: rgba(11, 76, 95, 0.45); } .ds-toggle:focus-visible, .ds-open:focus-visible { outline: 2px solid #FF9666; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Molten Printshop",
+    "overview": "Gamoventure's visual world treats the browser viewport as a live intaglio plate rather than a stack of static marketing blocks. A continuous two-pass WebGL simulation runs beneath the entire document, rendering drifting Voronoi ridges through dual Bezier-eased cross-hatching, fine stippled grain, and molten copper-amber ink. Page chapters sit inside this living field as open typographic stages or translucent obsidian glass veils framed by crisp `1px` hairlines, so the procedural simulation stays physically present from the opening banner down to the footer.\n\nTypography and color balance expressive heat with architectural discipline. Tightly tracked `Space Grotesk` display statements, smooth optical-size `DM Sans` body and interface copy, and sharp right-angled (`0px`) containers give the studio an editorial monograph structure, while the `Megrim` wordmark assembles from thousands of GPU particles that scatter into heated coral-apricot sparks under cursor motion and spring back to rest. Warm espresso, burnt terracotta, coral ember, and golden apricot carry 85% of the visual atmosphere, countered by a 15% cool slate-petrol teal ramp that anchors secondary contrast panels, live client viewport chrome, and technical metadata.\n\nThe system explicitly rejects generic SaaS bento cards on white backgrounds, neon lime (`#D8FF59`) accents, decorative two-axis CSS grid wallpapers, resting card drop shadows or neobrutalist hard-offset shadows, repetitive uppercase eyebrow kickers above section headings, duration tags inside CTA buttons, and visible explanatory captions beneath imagery.",
+    "keyCharacteristics": [
+      "Continuous full-viewport procedural WebGL ink field (Voronoi distance lobes, Bezier cross-hatching, stippled grain, and smooth C-infinity cursor lens wake) underlying every route.",
+      "Sharp 0px architectural framing with 1px hairline divisions and translucent obsidian glass veils (backdrop-filter: blur(6px-10px)).",
+      "85/15 thermal palette split pairing a 7-stop Espresso-Coral-Amber ramp with a 4-stop cool Slate-Petrol contrast ramp.",
+      "Three-font typographic hierarchy pairing GPU particle-assembled Megrim (strictly for the studio wordmark), architectural Space Grotesk display headings, and optical-size DM Sans body and UI copy on a perfect-fourth (1.333) scale.",
+      "Full expressive default motion choreography paired with deterministic prefers-reduced-motion static parity and scrimmed AA-compliant reading legibility."
+    ],
+    "rules": [
+      {
+        "name": "The 85/15 Thermal Balance Rule",
+        "body": "Warm espresso, terracotta, coral, and amber tones own at least 85% of every viewport, while the cool Slate-Petrol ramp occupies at most 15% as an intentional counter-temperature for secondary cards, technical chips, ::selection, and viewport controls. Neon lime (#D8FF59) is permanently retired.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scrimmed Navigation Rule",
+        "body": "Top navigation links placed above the live WebGL canvas sit over a feather-soft top espresso vignette (.site-nav-wrap::before) guaranteeing >= 4.5:1 AA contrast even at scrollY === 0 while keeping .wordmark--icon boxless and transparent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unified Shader-UI Token Rule",
+        "body": "CSS custom properties in :root and calibrated GPU stops in lib/procedural-ink.ts (#0A0807 through #FFA16A) and HeroWordmark.tsx belong to one warm Espresso-to-Coral-Ember light source.",
+        "section": "colors"
+      },
+      {
+        "name": "The Megrim Exclusivity Rule",
+        "body": "Set only the word GAMOVENTURE in Megrim. Never use Megrim for page titles, section headings, navigation items, or body text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Font Ceiling Rule",
+        "body": "Keep typography strictly to Megrim (wordmark), Space Grotesk (headings h1-h3), and DM Sans (body, UI controls, navigation, and metadata). Do not introduce a fourth family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Direct Display Heading Rule",
+        "body": "Open content chapters directly with their Space Grotesk display <h2> without stacking repetitive uppercase eyebrow kickers above standard headings. Reserve small uppercase DM Sans labels strictly for procedural step counters (01 / 03), card category metadata, and footer navigation headers.",
+        "section": "typography"
+      },
+      {
+        "name": "The SplitText Descender Headroom Rule",
+        "body": "Whenever applying line or word reveal masks (overflow: clip) to Space Grotesk display headings, enforce line-height >= 1.14, add bottom mask headroom (padding-bottom: 0.24em; margin-bottom: -0.24em), and call split.revert() on completion so descenders (g, y, p) never slice.",
+        "section": "typography"
+      },
+      {
+        "name": "The 60-75 Character Reading Measure Rule",
+        "body": "Constrain multi-line prose blocks, FAQ definitions, and legal policy paragraphs to max-width: 52ch (~64-74 rendered characters in DM Sans) with text-wrap: pretty, and lift mobile display-paragraph leading (.why-copy p) to >= 1.45.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-At-Rest Veil Rule",
+        "body": "Resting page containers, process cards, and grids never cast box-shadow (blurred or hard-offset). Separation is achieved exclusively through 1px hairline borders, backdrop-filter glass blur, and surface color contrast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the procedural WebGL SiteParticleField continuous across the entire page and house sections inside translucent Obsidian Glass Veil (rgba(20, 10, 6, 0.78)) bands or open typographic stages separated by 1px hairlines.",
+      "Do maintain the 85/15 thermal palette balance: anchor surfaces and glow in the 7-stop Espresso-Coral-Amber ramp (#140A06 to #FFDAA6) and reserve the 4-stop Slate-Petrol ramp (#072A36 to #9AC7D1) for secondary contrast cards, technical chips, ::selection, and live viewport chrome.",
+      "Do protect navigation and floating metadata over the WebGL canvas with an Obsidian Nav Scrim (rgba(20, 10, 6, 0.88)) so text contrast always clears 4.5:1 AA.",
+      "Do enforce min-height: 44px (min-width: 44px) on interactive links, buttons, toggles, and nav items across desktop, tablet, and mobile viewports, and use authored 1.6px-stroke inline <svg> arrows instead of Unicode text symbols.",
+      "Do cap reading paragraphs, FAQ answers, and legal prose at 60ch (580px-640px in DM Sans), open sections directly with their Space Grotesk display <h2>, and fit desktop inquiry forms within a single laptop viewport.",
+      "Do preserve the full default procedural and GSAP motion choreography while providing deterministic static rendering when prefers-reduced-motion: reduce is active."
+    ],
+    "donts": [
+      "Don't use retired neon lime (#D8FF59 / --acid) anywhere in buttons, capability cards, process steps, or text selection.",
+      "Don't wrap sections in floating white rounded SaaS cards, apply outer drop shadows or hard-offset block shadows (24px 30px 0) to resting containers, or paint two-axis CSS hairline grid backgrounds.",
+      "Don't set any copy other than the GAMOVENTURE brand wordmark in Megrim.",
+      "Don't stack uppercase eyebrow kickers above standard section <h2> headings, add decorative 01 / 02 / 03 sequence numbers to non-procedural lists, place duration tags (like (1 min)) inside CTA button labels, or render visible explanatory captions beneath photographs.",
+      "Don't render raw Unicode arrow characters (↗, ↘) in place of inline SVG icons, or hardcode ad-hoc hex/rgba() literals outside semantic tokens.",
+      "Don't reintroduce discontinuous normalize() cursor pinches or dark Voronoi cross-hatch cutouts into the SiteParticleField cursor lens shader, or clip display headings with overflow: clip below line-height: 1.14 without 0.24em bottom descender headroom."
+    ]
+  }
+}

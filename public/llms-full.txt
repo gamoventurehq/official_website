@@ -1,6 +1,6 @@
 # Gamoventure: Complete Studio Reference
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 Origin: https://www.gamoventure.in
 Email: hello@gamoventure.in
 Phone / WhatsApp: +91 8080251000
@@ -36,7 +36,7 @@ Gamoventure is an independent brand, web, and visual studio based in India. We u
 
 - **Scope**: Brand identity from scratch and editorial brand site for an India-to-Europe craft label spanning AlmaRise D Reborn (upcycled sarees), AlmaRise D Organic (fruit and plant-waste natural textiles), and AlmaRise D Home Decor, alongside its women's training initiative.
 
-### Shree Maruti Transport Services (`https://www.gamoventure.in/work/shree-maruti-transport` | `https://shreemarutitransport.in`)
+### Shree Maruti Transport Service (`https://www.gamoventure.in/work/shree-maruti-transport` | `https://www.shreemarutitransportservice.in/`)
 
 - **Scope**: Brand identity from scratch and multi-page corporate website for a chemical and liquid cargo transporter in Bhiwandi, Maharashtra, presenting tanker fleet capability, safety standards, regional coverage, and a structured transport inquiry flow.
 

@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowIcon } from "./ArrowIcon";
 import { contact } from "./siteContent";
 import { contactResponseMessage, deliveryUnconfirmedMessage } from "@/lib/contact-response";
 
@@ -69,7 +71,7 @@ export function ContactForm() {
     if (sending.current) return;
     if (turnstileSiteKey && !turnstileToken) {
       setStatus("error");
-      setMessage("Please complete the security check before sending your inquiry.");
+      setMessage("Complete the security check before sending your inquiry.");
       return;
     }
     sending.current = true;
@@ -135,26 +137,28 @@ export function ContactForm() {
             <option>Still defining it</option><option>Prefer to discuss</option><option>Budget already allocated</option>
           </select>
         </div>
-        <div className="form-field form-field-wide">
+        <div className="form-field">
           <label htmlFor="contactMethod">Preferred contact method</label>
           <select id="contactMethod" name="contactMethod" value={contactMethod} onChange={(event) => setContactMethod(event.target.value)}><option>Email</option><option>WhatsApp</option><option>Telephone</option></select>
         </div>
-        <div className="form-consent form-field-wide">
-          <input id="consent" name="consent" type="checkbox" required />
-          <label htmlFor="consent">I agree that Gamoventure may use these details to respond to my inquiry.</label>
-        </div>
-        <div className="form-consent form-field-wide">
-          <input id="marketingOptIn" name="marketingOptIn" type="checkbox" />
-          <label htmlFor="marketingOptIn">Send occasional studio launches and creative notes (optional, unsubscribe anytime).</label>
+        <div className="form-consent-group">
+          <label className="form-consent" htmlFor="consent">
+            <input id="consent" name="consent" type="checkbox" required />
+            <span>I agree that Gamoventure may use these details to respond to my inquiry.</span>
+          </label>
+          <label className="form-consent" htmlFor="marketingOptIn">
+            <input id="marketingOptIn" name="marketingOptIn" type="checkbox" />
+            <span>Send occasional studio launches and creative notes (optional, unsubscribe anytime).</span>
+          </label>
         </div>
         {turnstileSiteKey ? (
           <div className="form-turnstile form-field-wide">
             <div ref={turnstileContainer} />
           </div>
         ) : null}
-        <button className="button button-dark form-field-wide" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send inquiry"} <span aria-hidden="true">↗</span></button>
+        <button className="button button-coral form-field-wide" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send inquiry"} <ArrowIcon /></button>
         <p className="form-status form-field-wide" role="status" aria-live="polite">{message}</p>
-        <p className="form-note form-field-wide">Every project or retainer is custom-scoped after an initial conversation. Prefer direct email? <a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+        <p className="form-note form-field-wide">Every project or retainer is custom-scoped after an initial conversation. Read our <Link href="/privacy">Privacy Policy</Link> or email <a href={`mailto:${contact.email}`}>{contact.email}</a> directly.</p>
       </form>
     </>
   );

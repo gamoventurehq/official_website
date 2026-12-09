@@ -8,9 +8,8 @@ export function SplashReplayButton() {
       className="hero-replay"
       type="button"
       onClick={() => window.dispatchEvent(new Event(BRAND_SPLASH_REPLAY_EVENT))}
-      aria-label="Replay Gamoventure brand animation"
     >
-      <span>Replay identity</span>
+      <span>Replay intro</span>
     </button>
   );
 }

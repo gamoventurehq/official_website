@@ -1,6 +1,3 @@
-"use client";
-
-import { useState } from "react";
 import { studioMediums } from "./siteContent";
 
 type StudioMedium = (typeof studioMediums)[number];
@@ -52,29 +49,16 @@ function MediumSymbol({ medium }: { medium: StudioMedium }) {
 }
 
 export function IndustryMarquee() {
-  const [paused, setPaused] = useState(false);
-  const repeatedMediums = [...studioMediums, ...studioMediums];
-
   return (
     <div className="industry-marquee" role="region" aria-label="What Gamoventure builds">
-      <button className="industry-marquee-toggle" type="button" aria-label={paused ? "Resume scrolling" : "Pause scrolling"} title={paused ? "Resume scrolling" : "Pause scrolling"} aria-pressed={paused} onClick={() => setPaused(!paused)}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {paused ? <path d="m8 5 11 7-11 7V5Z" /> : <><path d="M8 5v14" /><path d="M16 5v14" /></>}
-        </svg>
-      </button>
-      <div className="industry-marquee-window"><div className="industry-marquee-track" style={{ animationPlayState: paused ? "paused" : "running" }}>
-        {repeatedMediums.map((medium, index) => (
-          <span
-            className="industry-marquee-item"
-            key={`${medium}-${index}`}
-            aria-hidden={index >= studioMediums.length ? true : undefined}
-          >
+      <ul className="page-shell industry-strip-list">
+        {studioMediums.map((medium) => (
+          <li className="industry-marquee-item" key={medium}>
             <MediumSymbol medium={medium} />
             <strong>{medium}</strong>
-            <i className="industry-marquee-separator" aria-hidden="true" />
-          </span>
+          </li>
         ))}
-      </div></div>
+      </ul>
     </div>
   );
 }

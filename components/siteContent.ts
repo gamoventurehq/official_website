@@ -45,6 +45,14 @@ export type Capability = {
 
 export type ClientWorkSlug = "karmarise-d-global" | "almarise-d-brand" | "shree-maruti-transport";
 
+export type ClientWorkPortalMedia = {
+  readonly desktopPoster: string;
+  readonly mobilePoster: string;
+  readonly posterAlt?: string;
+  readonly desktopVideo?: string;
+  readonly mobileVideo?: string;
+};
+
 export type ClientWork = {
   readonly slug: ClientWorkSlug;
   readonly name: string;
@@ -63,6 +71,7 @@ export type ClientWork = {
   readonly highlights: readonly string[];
   readonly capabilitySlugs: readonly Capability["slug"][];
   readonly whatsappPrefill: string;
+  readonly portalMedia: ClientWorkPortalMedia;
 };
 
 export const capabilities: readonly Capability[] = [
@@ -524,6 +533,14 @@ export const clientWorks: readonly ClientWork[] = [
     highlights: ["Brand identity from scratch", "Flagship brand site", "Cross-border positioning"],
     capabilitySlugs: ["brand-identity", "websites"],
     whatsappPrefill: "Hi Gamoventure, I saw the KarmaRise D Global project and want to discuss a brand and website.",
+    portalMedia: {
+      desktopPoster: "/images/work/karmarise-d-global-desktop-poster.webp",
+      mobilePoster: "/images/work/karmarise-d-global-mobile-poster.webp",
+      posterAlt:
+        "KarmaRise D Global opening cinema hero reading Bring your collection to life in India over artisan leather craft",
+      desktopVideo: "/videos/work/karmarise-d-global-desktop.mp4",
+      mobileVideo: "/videos/work/karmarise-d-global-mobile.mp4",
+    },
   },
   {
     slug: "almarise-d-brand",
@@ -555,37 +572,51 @@ export const clientWorks: readonly ClientWork[] = [
     highlights: ["Brand identity from scratch", "Collection architecture", "Editorial web build"],
     capabilitySlugs: ["brand-identity", "websites"],
     whatsappPrefill: "Hi Gamoventure, I saw the AlmaRise D Brand project and want to discuss a brand and website.",
+    portalMedia: {
+      desktopPoster: "/images/work/almarise-d-brand-desktop-poster.webp",
+      mobilePoster: "/images/work/almarise-d-brand-mobile-poster.webp",
+      posterAlt:
+        "AlmaRise D Brand editorial portrait hero reading Second life in every thread",
+      desktopVideo: "/videos/work/almarise-d-brand-desktop.mp4",
+      mobileVideo: "/videos/work/almarise-d-brand-mobile.mp4",
+    },
   },
   {
     slug: "shree-maruti-transport",
-    name: "Shree Maruti Transport Services",
-    domain: "shreemarutitransport.in",
-    href: "https://shreemarutitransport.in",
+    name: "Shree Maruti Transport Service",
+    domain: "shreemarutitransportservice.in",
+    href: "https://www.shreemarutitransportservice.in/",
     sector: "Industrial logistics",
     category: "Brand identity & website · Industrial logistics",
     metaTitle: "Shree Maruti Transport Case Study",
     metaDescription:
-      "Brand identity from scratch and multi-page corporate website with structured inquiry flows for Shree Maruti Transport Services in Bhiwandi, Maharashtra.",
+      "Brand identity from scratch and multi-page corporate website with structured inquiry flows for Shree Maruti Transport Service in Bhiwandi, Maharashtra.",
     summary:
       "Brand identity from scratch and a multi-page corporate website for a chemical and liquid cargo transporter based in Bhiwandi, Maharashtra.",
     detail:
-      "Pairs a bold charcoal-and-red visual identity with tanker fleet capability, safety standards, regional coverage, and a structured transport inquiry flow.",
+      "Pairs a high-contrast off-white, charcoal, and signal-red visual identity with tanker fleet capability, safety standards, pan-India coverage, and a structured movement inquiry flow.",
     startingPoint:
-      "Industrial buyers hiring chemical and liquid cargo fleets care about safety discipline, fleet readiness, and fast quoting. Shree Maruti Transport Services needed a sharp brand identity and multi-page web presence reflecting its real operational capability in Maharashtra.",
+      "Industrial buyers hiring chemical and liquid cargo fleets care about safety discipline, fleet readiness, and fast quoting. Shree Maruti Transport Service needed a sharp brand identity and multi-page web presence reflecting its real operational capability across India.",
     identityWork:
-      "Gamoventure built the visual identity from scratch using a high-contrast charcoal-and-red palette and utilitarian typographic hierarchy that signals industrial reliability across digital and corporate surfaces.",
+      "Gamoventure built the visual identity from scratch using a crisp off-white, charcoal, and signal-red palette paired with editorial serif and condensed industrial typography that signals operational reliability across digital and corporate surfaces.",
     webArchitecture:
-      "We engineered a fast multi-page corporate website presenting tanker specifications, compliance and safety standards, service routes, and a structured transport inquiry flow so operations teams receive complete load details upfront.",
+      "We engineered a fast multi-page corporate website presenting tanker specifications across chemical solvents, food-grade, and pharma cargo, safety and regulatory standards, and a structured movement inquiry flow so operations teams receive complete load details upfront.",
     deliverables: [
       "Brand identity from scratch",
-      "Charcoal-and-red industrial visual system",
+      "Off-white, charcoal, and signal-red visual system",
       "Multi-page corporate website architecture",
-      "Fleet capability and safety presentation",
+      "Tanker fleet capability and safety presentation",
       "Structured transport inquiry flow",
     ],
     highlights: ["Brand identity from scratch", "Multi-page web build", "Structured inquiry flow"],
     capabilitySlugs: ["brand-identity", "websites"],
     whatsappPrefill: "Hi Gamoventure, I saw the Shree Maruti Transport project and want to discuss our brand and website.",
+    portalMedia: {
+      desktopPoster: "/images/work/shree-maruti-transport-service-desktop.webp",
+      mobilePoster: "/images/work/shree-maruti-transport-service-mobile.webp",
+      posterAlt:
+        "Shree Maruti Transport Service hero reading Moving industry. Since 2011. over a chemical tanker truck in front of an industrial plant",
+    },
   },
 ];
 

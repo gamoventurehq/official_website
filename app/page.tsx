@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { BrandSplash } from "@/components/BrandSplash";
+import { ClientWorkShowcase } from "@/components/ClientWorkPortal";
 import { ContactCTA } from "@/components/ContactCTA";
 import { Hero } from "@/components/Hero";
 import { IndustryMarquee } from "@/components/IndustryMarquee";
@@ -13,6 +15,12 @@ export const metadata = pageMetadata(
   "Independent studio in India building brand identities from scratch, custom websites, photo and AI-assisted visuals, and ongoing social presence.",
 );
 
+const homepagePortals = [
+  clientWorks.find((item) => item.slug === "almarise-d-brand"),
+  clientWorks.find((item) => item.slug === "karmarise-d-global"),
+  clientWorks.find((item) => item.slug === "shree-maruti-transport"),
+].filter((item): item is (typeof clientWorks)[number] => Boolean(item));
+
 export default function Home() {
   return (
     <>
@@ -22,7 +30,7 @@ export default function Home() {
 
         <section className="chapter studio-thesis-chapter">
           <div className="page-shell studio-thesis-grid">
-            <h2 className="reveal-block">A brand breaks down when five different vendors shape it.</h2>
+            <h2 className="reveal-block open-heading">A brand breaks down when five different vendors shape it.</h2>
             <div className="studio-thesis-body reveal-block">
               <p>
                 Most growing businesses hire a logo freelancer, a web developer, a photographer, and a
@@ -34,58 +42,32 @@ export default function Home() {
                 with AI-assisted visuals, and ongoing social presence happen under one roof. Hire us for
                 one focused track or build your entire public presence with one cohesive team.
               </p>
-              <Link className="text-link" href="/about">Read about the studio <i aria-hidden="true">↗</i></Link>
+              <Link className="text-link" href="/about">Read about the studio <ArrowIcon /></Link>
             </div>
           </div>
         </section>
 
-        <section className="chapter selected-work">
-          <div className="page-shell">
+        <section className="selected-work selected-work--portals" id="selected-work" aria-labelledby="selected-work-heading">
+          <div className="page-shell selected-work-intro">
             <header className="chapter-heading reveal-block">
-              <h2>Selected client work.</h2>
+              <h2 id="selected-work-heading" className="open-heading">Work in the wild.</h2>
               <p>Brand identities built from scratch and custom websites engineered directly with each founder and operating team.</p>
             </header>
+          </div>
 
-            <div className="work-stack">
-              <div className="client-work-grid">
-                {clientWorks.map((client) => (
-                  <article className="client-work-card reveal-block" key={client.slug}>
-                    <p className="status-line"><span /> {client.category}</p>
-                    <h3>{client.name}</h3>
-                    <p>{client.summary}</p>
-                    <ul className="client-work-tags">
-                      {client.highlights.map((item) => <li key={item}>{item}</li>)}
-                    </ul>
-                    <div className="client-work-links">
-                      <Link className="text-link" href={`/work/${client.slug}`}>
-                        Read case breakdown <i aria-hidden="true">↗</i>
-                      </Link>
-                      <a
-                        className="text-link"
-                        href={client.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Visit {client.domain} <i aria-hidden="true">↗</i>
-                      </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
+          <ClientWorkShowcase clients={homepagePortals} />
 
-              <div className="work-archive-link reveal-block">
-                <Link className="text-link" href="/work">
-                  Explore all client builds <i aria-hidden="true">↗</i>
-                </Link>
-              </div>
-            </div>
+          <div className="page-shell work-archive-link reveal-block">
+            <Link className="button button-ghost" href="/work">
+              Explore all client builds <ArrowIcon />
+            </Link>
           </div>
         </section>
 
         <section className="chapter capabilities-preview">
           <div className="page-shell">
             <header className="chapter-heading reveal-block">
-              <h2>Four ways we shape a brand.</h2>
+              <h2 className="open-heading">Four ways we shape a brand.</h2>
               <p>Commission one track standalone or combine identity, websites, studio visuals, and social presence into one scope.</p>
             </header>
             <div className="capability-bento">
@@ -93,7 +75,7 @@ export default function Home() {
                 <Link className={`capability-card capability-card-${index + 1} reveal-block`} href={`/capabilities/${capability.slug}`} key={capability.slug}>
                   <span>{capability.title}</span>
                   <h3>{capability.summary}</h3>
-                  <i aria-hidden="true">↗</i>
+                  <i aria-hidden="true"><ArrowIcon /></i>
                 </Link>
               ))}
             </div>
@@ -107,7 +89,7 @@ export default function Home() {
         <section className="chapter process-chapter">
           <div className="page-shell pin-layout process-layout">
             <div className="pin-copy">
-              <h2>From first sketch to ongoing presence.</h2>
+              <h2 className="open-heading">From first sketch to ongoing presence.</h2>
               <p>A direct studio rhythm where you review working browser prototypes and real visual assets rather than static decks.</p>
             </div>
             <div className="pin-stack process-stack">
@@ -125,7 +107,7 @@ export default function Home() {
         <section className="chapter principles-chapter">
           <div className="page-shell">
             <header className="chapter-heading reveal-block">
-              <h2>Direct collaboration and unified craft.</h2>
+              <h2 className="open-heading">Direct collaboration and unified craft.</h2>
               <p>Staying small means the people setting your visual direction write the code, run the shoots, and shape your channels.</p>
             </header>
             <div className="principles-grid">
@@ -141,7 +123,7 @@ export default function Home() {
 
         <section className="industry-chapter">
           <div className="page-shell industry-heading reveal-block">
-            <p>Built for founder-led businesses, exporters, craft labels, B2B operators, and ambitious launches.</p>
+            <p className="open-heading">Built for founder-led businesses, exporters, craft labels, B2B operators, and ambitious launches.</p>
           </div>
           <IndustryMarquee />
         </section>

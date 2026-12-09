@@ -16,9 +16,11 @@ colors:
   paper-bright: "#FBFAF7"
   warm-paper: "#F1EEE8"
   warm-stone: "#B9AFA2"
+  obsidian-glass: "rgba(20, 10, 6, 0.68)"
   obsidian-veil: "rgba(20, 10, 6, 0.78)"
   obsidian-scrim: "rgba(20, 10, 6, 0.88)"
   hairline-dark: "rgba(241, 238, 232, 0.14)"
+  hairline-coral: "rgba(255, 118, 77, 0.38)"
   hairline-ember: "rgba(255, 150, 102, 0.28)"
   hairline-petrol: "rgba(154, 199, 209, 0.26)"
 typography:
@@ -69,6 +71,12 @@ spacing:
   xl: "72px"
   chapter: "144px"
 components:
+  button-coral:
+    backgroundColor: "{colors.brand-orange}"
+    textColor: "{colors.espresso-ink}"
+    rounded: "{rounded.none}"
+    padding: "14px 20px"
+    height: "54px"
   button-primary:
     backgroundColor: "{colors.paper-bright}"
     textColor: "{colors.espresso-ink}"
@@ -118,11 +126,11 @@ components:
     rounded: "{rounded.none}"
     padding: "8px 12px"
   nav-emblem:
-    backgroundColor: "{colors.obsidian-scrim}"
-    textColor: "{colors.brand-orange}"
-    rounded: "{rounded.pill}"
-    width: "48px"
-    height: "48px"
+    backgroundColor: "transparent"
+    textColor: "{colors.paper-bright}"
+    rounded: "{rounded.none}"
+    width: "44px"
+    height: "44px"
 ---
 
 # Design System: Gamoventure
@@ -176,9 +184,9 @@ The palette pairs an incandescent 7-stop warm engraving ramp (85% visual weight)
 ### Named Rules
 **The 85/15 Thermal Balance Rule.** Warm espresso, terracotta, coral, and amber tones own at least 85% of every viewport, while the cool Slate-Petrol ramp occupies at most 15% as an intentional counter-temperature for secondary cards, technical chips, `::selection`, and viewport controls. Neon lime (`#D8FF59`) is permanently retired.
 
-**The Scrimmed Navigation Rule.** Navigation links and small metadata placed above the live WebGL canvas must sit inside an `Obsidian Nav Scrim` (`rgba(20, 10, 6, 0.88)`) or dark chapter veil rather than floating bare over raw shader pixels, guaranteeing `>= 4.5:1` contrast even over `#FFDAA6` grain peaks.
+**The Scrimmed Navigation Rule.** Top navigation links placed above the live WebGL canvas sit over a feather-soft top espresso vignette (`.site-nav-wrap::before`, `opacity: 0.88` at rest and `1.0` when scrolled, fading seamlessly to `transparent 100%` with zero hard edge or box frame) so links guarantee `>= 4.5:1` AA contrast even over bright Voronoi peaks while the `.wordmark--icon` emblem stays boxless and transparent.
 
-**The Unified Shader-UI Token Rule.** CSS custom properties in `:root` and GPU color stops in `lib/procedural-ink.ts` and `HeroWordmark.tsx` share the exact 7-stop Espresso-to-Soft-Amber-Cream ramp so DOM surfaces and WebGL shaders belong to one physical light source.
+**The Unified Shader-UI Token Rule.** CSS custom properties in `:root` and calibrated GPU stops in `lib/procedural-ink.ts` (`#0A0807` through `#FFA16A`, intentionally trimmed from pastel glare) and `HeroWordmark.tsx` share one warm Espresso-to-Coral-Ember physical light source.
 
 ## Typography
 
@@ -190,7 +198,8 @@ The palette pairs an incandescent 7-stop warm engraving ramp (85% visual weight)
 **Character:** This three-font system gives `Megrim` exclusive ownership of the `GAMOVENTURE` stencil mark while letting two working voices carry the page. `Space Grotesk` echoes `Megrim`'s architectural geometry through crisp ink traps and subtle structural quirks at display scale (`-0.03em` to `-0.045em` tracking), while `DM Sans` brings Tier-A optical-size legibility across long-form reading paragraphs, navigation, and dense technical metadata.
 
 ### Hierarchy
-- **Wordmark** (`Megrim` `400`, auto-fitted up to `7.5rem` / `clamp(2rem, 9.8vw, 12.2rem)`, line-height `0.92`, tracking `0.022em` to `0.055em`, uppercase): Used exclusively for the `GAMOVENTURE` hero banner assembly, brand splash lockup, and footer wordmark.
+- **Wordmark** (`Megrim` `400`, auto-fitted up to `7.5rem` / `clamp(2rem, 9.8vw, 12.2rem)`, line-height `0.92`, tracking `0.022em` to `0.055em`, uppercase): Used exclusively for the `GAMOVENTURE` hero banner assembly and footer wordmark (never inside the `BrandSplash` intro loader, which renders only the centered `<BrandMark variant="display" />` animation).
+  <!-- 2026-12-09: "on the loader, i don't need the name gamoventure, just the animation for gamoventure in the middle" -->
 - **Display** (`Space Grotesk` `400`, `clamp(3rem, 5.8vw, 5.2rem)` on interior heroes; `clamp(2.5rem, 5vw, 5rem)` on compact and Read-mode pages, line-height `0.96`, tracking `-0.045em`): Primary interior route `<h1>` statements and flagship thesis headlines.
 - **Headline** (`Space Grotesk` `400`, `clamp(2.4rem, 4.8vw, 5.2rem)`, line-height `0.98`, tracking `-0.04em`): Major chapter `<h2>` headings (`Selected client websites.`, `Four ways we shape the web.`, `From raw concept to live URL.`).
 - **Title** (`Space Grotesk` `500`, `clamp(1.8rem, 3vw, 3.5rem)`, line-height `1.06`, tracking `-0.03em`): Client work titles, capability bento headings, and principle `<h3>` titles.
@@ -206,25 +215,28 @@ The palette pairs an incandescent 7-stop warm engraving ramp (85% visual weight)
 
 **The SplitText Descender Headroom Rule.** Whenever applying line or word reveal masks (`overflow: clip`) to `Space Grotesk` display headings, enforce `line-height >= 1.14`, add bottom mask headroom (`padding-bottom: 0.24em; margin-bottom: -0.24em`), and call `split.revert()` on completion so descenders (`g`, `y`, `p`) never slice.
 
-**The 60ch Reading Measure Rule.** Constrain multi-line prose blocks, FAQ definitions, and legal policy paragraphs to `max-width: 60ch` (`580px-640px` in `DM Sans`) so rendered lines stay under 75 characters, and lift mobile display-paragraph leading (`.why-copy p`) to `>= 1.45`.
+**The 60-75 Character Reading Measure Rule.** Constrain multi-line prose blocks, FAQ definitions, and legal policy paragraphs to `max-width: 52ch` (~`64-74` rendered characters in `DM Sans`) with `text-wrap: pretty`, and lift mobile display-paragraph leading (`.why-copy p`) to `>= 1.45`.
 
 ## Layout
 
 Every route shares a two-layer spatial architecture:
-1. **Fixed Procedural Backdrop (`SiteParticleField`, `position: fixed; inset: 0; z-index: 0`):** Fills `100vw x 100vh` behind all content. As the visitor scrolls past the first `85vh`, `uCalmFactor` smoothly ramps from `0` to `1` and `uScrollOffset` drifts the Voronoi seeds vertically, quieting high-frequency contrast behind reading chapters while keeping the simulation alive.
-2. **Scrolling Editorial Chapters (`.site-main`, `position: relative; z-index: 1`):** Sections stack cleanly with `1px` horizontal `Warm Hairline` (`rgba(241, 238, 232, 0.14)`) bottom cuts and semi-transparent obsidian tints (`rgba(20, 10, 6, 0.46)` to `0.62`), accommodating content inside the particle field rather than covering it with opaque light/dark blocks.
+1. **Fixed Procedural Backdrop (`SiteParticleField`, `position: fixed; inset: 0; z-index: 0`):** Fills `100% x 100dvh` behind all content. On the opening homepage hero, `uCalmFactor` stays `0` (full molten stippled coral); as the visitor scrolls into reading chapters (or opens interior routes), `uCalmFactor` smoothly calms the central reading corridor into deep roasted `Espresso Ink` (`#140A06`) while letting molten coral ridges breathe along the margins and react to pointer wake. Whenever an opaque full-window client portal (`data-portal-opaque="true"`) covers the viewport (`intersectionRatio >= 0.94`), the WebGL loop pauses automatically to save GPU work and resumes on exit.
+2. **Open Particle-Integrated Chapters (`.site-main`, `position: relative; z-index: 1`):** Do not wrap editorial sections, navbar controls, capabilities, process steps, principles, closing CTAs, status/recovery bottom bars (`.status-stage-bottom`, `.status-stage-shell`, `.hero-bottom`), or the footer in frosted dark glass boxes, opaque `linear-gradient(..., var(--espresso-ink))` bottom curtains, or `border-top` horizontal divider lines. Always keep full-viewport stage bottom bars `background: transparent; border-top: 0;` and protect text legibility with invisible-edge `text-shadow` halos (`0 2px 16px rgba(14, 7, 4, 0.96), 0 0 36px rgba(14, 7, 4, 0.85)`) while `SiteParticleField`'s scroll-linked `uCalmFactor` calms the shader behind `<Footer />`. Group content directly over the living shader using generous negative space (`better-layout`: `>= 2x` outer-to-inner group rhythm) and shared `.page-shell` edges. Reserve subtle smoked glass strictly for <= 5% utility surfaces where dense inputs or tabular data demand a quiet plane (`.contact-form`, `.comparison-table-wrap`, `.live-site-viewport` chrome, and the compact mobile `.nav-mobile-menu` dropdown).
+   <!-- 2026-12-09: "And this type of breaking between the 404 and the footer is not what I intended" -->
 
 **Container and Spacing Rhythm:**
 - Standard container (`.page-shell`): `width: min(1440px, calc(100% - (var(--page-gutter) * 2)))`, centered horizontally; expanded to `1680px` max width on the homepage hero (`.hero-layout`).
+- Anchor scroll clearance: `html { scroll-padding-block-start: 112px; }` so keyboard focus and hash anchors never land under the top navbar.
 - Horizontal gutter (`--page-gutter`): `clamp(20px, 4vw, 64px)` on desktop/tablet, tightening to `18px` at `<= 620px`.
-- Chapter vertical rhythm (`--chapter-space`): `clamp(120px, 15vw, 220px)` on desktop/tablet, `96px` at `<= 620px`.
-- Interior `.page-hero`: two-column asymmetric bottom-aligned grid (`1.5fr / 0.5fr`, `gap: clamp(50px, 9vw, 150px)`) with a `1px solid #FF9666` left rule on `.page-hero-aside`. Legal and utility routes (`/contact`, `/privacy`, `/terms`, `not-found`) use `.page-hero--compact` (`padding: 150px 0 56px`).
+- Chapter vertical rhythm (`--chapter-space`): `clamp(112px, 13vw, 196px)` on desktop/tablet, `96px` at `<= 620px`.
+- Interior `.page-hero`: two-column asymmetric bottom-aligned grid (`1.5fr / 0.5fr`, `gap: clamp(50px, 9vw, 150px)`) with a `1px solid #FF9666` leading rule on `.page-hero-aside`. Legal and utility routes (`/contact`, `/privacy`, `/terms`, `not-found`) use `.page-hero--compact` (`padding: 150px 0 56px`).
 
 **Grid Paradigms and Responsive Breakpoints:**
-- **12-Column Hairline Bento (`.capability-bento`):** `1px` grid gap over `Warm Hairline` background, alternating `7 / 5` and `5 / 7` column spans on desktop (`> 900px`) and collapsing to full-width `12`-column cards at `<= 900px`.
-- **Pinned Desktop Narrative Splits (`.pin-layout`):** `minmax(300px, 0.72fr) minmax(0, 1.28fr)` grid where `.pin-copy` pins via `ScrollTrigger.matchMedia("(min-width: 901px)")` while `.pin-stack` scrolls beside it. Below `901px`, pinning disables completely for immediate natural touch scrolling.
-- **3-Column Client Proof Grid (`.client-work-grid`):** `repeat(3, minmax(0, 1fr))` separated by `1px` hairlines, collapsing to `1fr` at `<= 1040px`.
-- **Touch Targets and Single-Screen Form Fit:** All standalone interactive links, nav links, viewport toggles, and checkboxes maintain a `>= 44x44px` hit target (`>= 24x24px` strict WCAG AA minimum) across desktop, tablet (`621px-1024px`), and mobile (`<= 620px`). On laptop/desktop screens (`>= 1024px`), `.contact-form` uses compact vertical rhythm (`padding: 36px 44px; gap: 18px`) and a 3-row resizable brief textarea so the entire inquiry form fits within one viewport without mid-form scrolling.
+- **Unobstructed Opening Hero Banner:** Keep the opening viewport (`100dvh`) clear so the living coral Voronoi field and interactive `GAMOVENTURE` particle wordmark lead without a heavy glass card or loud `Start a project` CTA box sitting over the banner. Along the bottom `1px` hairline, carry only the single-line `<h1>` studio statement on the left and subtle inline `Work in the wild` + `Replay intro` controls on the right (`Start a project` stays in the top-right navbar and the molten coral Closing CTA bookend).
+- **Frameless Client Showcases on `/`, `/work`, and `/work/[slug]`:** Client commissions NEVER sit inside uniform SaaS boxes, embedded third-party iframes, scroll-hijacking pins, or numbered lists. Each project adapts native frame radius (`14px` AlmaRise D Brand, `8px` KarmaRise D Global, `0px` Shree Maruti Transport Service). **AlmaRise D Brand** and **KarmaRise D Global** play muted, visibility-paused desktop/mobile `.mp4` walkthroughs with explicit `44×44px` Play/Pause buttons, while **Shree Maruti Transport Service** displays its crisp panoramic `.webp` showcase. Under `prefers-reduced-motion: reduce`, all showcases render static `.webp` posters with zero video playback.
+- **Open Editorial Chapters & Calm Mediums Strip:** Capabilities (`.capability-bento`), sticky process splits (`.pin-layout`), studio principles (`.principles-grid`), the static 4-pillar studio strip (`IndustryMarquee`), and closing CTAs (`.closing-panel`) sit directly over the calmed procedural WebGL shader without boxed card curtains, horizontal row dividers, or infinite marquee tickers.
+- **Dark Obsidian Utility & Specification Surfaces:** Reserve translucent smoked obsidian glass (`--obsidian-scrim` / `--surface-form`) and Slate-Petrol veils (`--petrol-veil`) for dense structured surfaces: `.contact-form`, `.comparison-table-wrap`, `/for-ai` specification sheets, and `#mobile-nav-menu`.
+- **Touch Targets and Single-Screen Form Fit:** All interactive links, nav links, footer links, specification table links, and `24×24px` wrapped checkboxes maintain `>= 44px` hit targets across desktop, tablet, and mobile viewports. On laptop/desktop screens (`>= 1024px`), `.contact-form` fits cleanly within a single viewport.
 
 ## Elevation & Depth
 
@@ -232,7 +244,7 @@ Gamoventure uses **tonal obsidian glass layering and `1px` architectural hairlin
 
 ### Shadow Vocabulary
 - **Wordmark Legibility Halo** (`filter: drop-shadow(0 6px 24px rgba(20, 10, 6, 0.88)) drop-shadow(0 0 42px rgba(20, 10, 6, 0.55))`): Applied strictly to the floating `HeroWordmark` WebGL particle canvas and fallback `<h1>` to separate bright letter strokes from bright Voronoi lobes underneath.
-- **Emblem Ambient Glow** (`filter: drop-shadow(0 0 10px rgba(255, 118, 77, 0.32))`): Applied solely to the `36x36px` studio symbol inside `.wordmark--icon`.
+- **Emblem Ambient Glow** (`filter: drop-shadow(0 0 8px rgba(255, 118, 77, 0.24))`): Applied solely to the `28x28px` inline `<BrandMark />` SVG inside `.wordmark--icon`.
 
 ### Named Rules
 **The Flat-At-Rest Veil Rule.** Resting page containers, process cards, and grids never cast `box-shadow` (blurred or hard-offset). Separation is achieved exclusively through `1px` hairline borders, `backdrop-filter` glass blur, and surface color contrast.
@@ -240,8 +252,8 @@ Gamoventure uses **tonal obsidian glass layering and `1px` architectural hairlin
 ## Shapes
 
 The form language is **crisp, right-angled architectural geometry (`0px` border-radius)** contrasted against organic fluid curves inside the WebGL canvas.
-- **Zero-Radius Rectangles (`0px`):** All primary/ghost/dark buttons, capability bento cards, process cards, client feature panels, `LiveSiteViewport` frames, deliverable chips, closing CTA panels, and form inputs use sharp `0px` corners.
-- **Circular Instrument Marks (`999px` / `50%`):** Full-circle geometry is reserved exclusively for the `48x48px` navbar emblem plate (`.wordmark--icon`), `6px-7px` live category/domain indicator dots (`.status-line > span`, `.live-site-dot`), and the subtle `1px` cropped orbital arc inside `.capability-card::before`.
+- **Zero-Radius Rectangles (`0px`):** All primary/ghost/dark buttons, the `44x44px` icon-only navbar emblem plate (`.wordmark--icon` with `6px` coral corner ticks), capability bento cards, process cards, client feature panels, `LiveSiteViewport` frames, deliverable chips, closing CTA panels, and form inputs use sharp `0px` corners.
+- **Circular Instrument Marks (`999px` / `50%`):** Full-circle geometry is reserved exclusively for `6px-7px` live category/domain indicator dots (`.status-line > span`, `.live-site-dot`) and the subtle `1px` cropped orbital arc inside `.capability-card::before`.
 - **Clean Horizontal Section Cuts:** Hero banners and chapters terminate on a single `1px` horizontal `Warm Hairline` with zero decorative divider strips, diagonal slant cuts, or tiled grid overlays.
 
 ## Components
@@ -249,10 +261,11 @@ The form language is **crisp, right-angled architectural geometry (`0px` border-
 Every interactive component feels **sharp, tactile, and architectural**: immediate `220ms-300ms` state feedback, crisp `1px` borders, authored `1.6px`-stroke inline SVG icons, and explicit `:focus-visible` rings (`2px solid #FF9666`, `outline-offset: 4px`).
 
 ### Buttons
-- **Shape:** Sharp rectangular corners (`0px` radius), `min-height: 54px`, `padding: 14px 20px`, `gap: 18px`, `DM Sans` `600` at `0.88rem` (`14px`), paired with an inline `14x14px` SVG directional arrow (`stroke-width: 1.6`). Never place duration tags (such as `(1 min)`) inside button labels.
-- **Primary (`button-primary`):** `Paper Bright` (`#FBFAF7`) background with `Espresso Ink` (`#140A06`) text.
-- **Hover / Focus:** Primary shifts background to `Golden Apricot` (`#FFB36B`) and lifts `transform: translateY(-3px)` over `300ms ease`, while the inline SVG arrow translates `(3px, -3px)`. `:focus-visible` renders a `2px solid #FF9666` outline with `4px` offset.
-- **Secondary / Ghost (`button-ghost`) & Dark (`button-dark`):** Ghost uses `Obsidian Glass Veil` (`rgba(20, 10, 6, 0.78)`), `backdrop-filter: blur(8px)`, `Paper Bright` text, and `1px solid rgba(241, 238, 232, 0.32)` border (brightening to `#FBFAF7` border and `Obsidian Nav Scrim` on hover). Dark uses `Espresso Ink` (`#140A06`) fill with `Warm Paper` (`#F1EEE8`) text, shifting to `Deep Ember` (`#6E250B`) on hover. Inline `.text-link` CTAs enforce `min-height: 44px` with `600` weight and an inline SVG arrow.
+- **Shape:** Sharp rectangular corners (`0px` radius), `min-height: 54px`, `padding: 14px 20px`, `gap: 18px`, `DM Sans` `600` at `0.88rem` (`14px`), paired with an inline `14x14px` SVG directional arrow (`stroke-width: 1.6`, `components/ArrowIcon.tsx`). Never place duration tags (such as `(1 min)`) inside button labels.
+- **Coral Primary (`button-coral`):** `Brand Orange` (`#FF9666`) fill with `Espresso Ink` (`#140A06`) text (~8.7:1 AAA contrast), used for the hero primary CTA so coral anchors the opening viewport.
+- **Light Primary (`button-light`):** `Paper Bright` (`#FBFAF7`) background with `Espresso Ink` (`#140A06`) text for dark interior surfaces.
+- **Hover / Press / Focus:** Primary buttons shift fill to `Golden Apricot` (`#FFB36B`) and lift `transform: translateY(-3px)` inside `@media (hover: hover) and (pointer: fine)` over `220ms cubic-bezier(0.23, 1, 0.32, 1)`, while the inline SVG arrow translates `(3px, -3px)`. Pressing applies tactile `:active { transform: translateY(-1px) scale(0.97); }` (`140ms`). `:focus-visible` renders a `2px solid #FF9666` outline with `4px` offset.
+- **Secondary / Ghost (`button-ghost`) & Dark (`button-dark`):** Ghost uses `Obsidian Glass` (`rgba(20, 10, 6, 0.68)`), `backdrop-filter: blur(10px)`, `Paper Bright` text, and `1px solid rgba(255, 150, 102, 0.36)` border (brightening to `#FF9666` border and `Obsidian Nav Scrim` on hover). Dark uses `Espresso Ink` (`#140A06`) fill with `Paper Bright` (`#FBFAF7`) text on molten coral surfaces, shifting to `Deep Ember` (`#6E250B`) on hover. Inline `.text-link` CTAs enforce `min-height: 44px` with `600` weight and an inline SVG arrow.
 
 ### Chips
 - **Style:** Sharp `0px` rectangular tags (`padding: 8px 12px`, `0.75rem` / `12px`, `DM Sans` `500`-`600`), `Obsidian Glass Veil` or transparent ground framed by `1px solid` `Petrol Hairline` (`rgba(154, 199, 209, 0.26)`) with `Cool Mist Blue-Teal` (`#9AC7D1`) text for technical deliverables, or `Warm Hairline` (`rgba(241, 238, 232, 0.18)`) with `Warm Paper` (`#F1EEE8`) text on general client highlight lists.
@@ -274,15 +287,19 @@ Every interactive component feels **sharp, tactile, and architectural**: immedia
 - **Error / Disabled:** Live status announcements render inside `p.form-status[role="status"][aria-live="polite"]`; disabled submit buttons reduce opacity to `0.65` with `cursor: wait` and `transform: none`. Consent checkboxes measure `24x24px` with `accent-color: #FF764D`.
 
 ### Navigation
-- **Desktop (`> 900px`):** `98px` min-height 3-column bar (`1fr auto 1fr`) underlined by `1px solid` `Warm Hairline`. Left holds the `48x48px` circular `.wordmark--icon` (`Obsidian Nav Scrim`, `1px solid` `Ember Hairline`, `36x36px` studio symbol). Center links (`Practice`, `Work`, `About`) sit inside a protective `Obsidian Nav Scrim` capsule (`rgba(20, 10, 6, 0.84)`, `backdrop-filter: blur(10px)`, `border: 1px solid rgba(241, 238, 232, 0.14)`) with `min-height: 44px` hit areas, `Paper Bright` text, animated `1px` left-to-right hover underline, and an active `aria-current="page"` `2px` `Brand Orange` underline indicator. Right holds the scrimmed `Start a project` CTA (`min-height: 44px`).
-- **Mobile (`<= 900px`):** `80px` bar collapsing links into a `44x44px` two-line hamburger toggle (`aria-expanded`, `aria-controls="mobile-menu"`). When open, `#mobile-menu` reveals a full-width `rgba(20, 10, 6, 0.98)` drawer (`55px`-tall rows), locks `document.body` scroll, sets `inert` on `<main>` and `<footer>`, and closes on `Escape` or outside click.
+- **Persistent Top Bar (`position: fixed`, `88px` desktop / `80px` mobile):** Floating boxlessly over a feather-soft top espresso vignette (`.site-nav-wrap::before`, zero border, zero box frame) so links maintain `>= 4.5:1` AA contrast even at `scrollY === 0` over molten Voronoi peaks. Leading edge holds the boxless icon-only `44x44px` `.wordmark--icon` (`30x30px` `#FBFAF7` monochrome inline `<BrandMark />` warming to `#FF9666` with a `25.714deg` outer-heptagon rotation on hover). Desktop (`> 760px`) displays direct inline navigation links (`Practice`, `Work`, `About`) centered between the mark and trailing `Start a project`.
+- **Minimal Mobile Dropdown (`#mobile-nav-menu`, `<= 760px`):** Below `760px`, inline links collapse behind a compact bare `Menu` disclosure trigger (`.nav-menu-trigger`, `44px` min-height) that drops a sharp `0px` smoked obsidian dropdown (`rgba(20, 10, 6, 0.94)`, `backdrop-filter: blur(18px)`, `overscroll-behavior: contain`) flush beneath the top bar. Dismisses on outside tap, keyboard `focusin` leaving `<header>`, `Escape` (returning focus to the trigger), route change, or viewport resize to desktop.
 
 ### SiteParticleField & HeroWordmark (Signature Procedural System)
-- **SiteParticleField:** Full-viewport fixed WebGL canvas executing a quarter-resolution (`0.25x` FBO) 8-seed Voronoi distance pre-pass with vertex warp noise, smooth $C^\infty$ cursor radial lens expansion, and velocity-damped fluid wake (`uPointerVel`), followed by a full-resolution composite pass applying dual cubic-Bezier cross-hatching (`[0.22, 0, 0.34, 1]` and `[0.42, 0, 0.2, 1]`), multiplicative white noise, stippled grain, and a `2000x1` 1D LUT mapped across the 7-stop Espresso-Coral-Amber palette. Pauses automatically on `document.hidden` and renders a calm static frame under `prefers-reduced-motion: reduce`.
+- **Project Skill & Canonical Specification (`.agents/skills/gamoventure-procedural-craft/SKILL.md`, `PROCEDURAL_SHADER.md`):** Gamoventure's site-wide backdrop is a WebGL/GLSL implementation of Propagande's two-pass procedural organic ink shader (`lib/procedural-ink.ts`, `components/SiteParticleField.tsx`). Follow **The Zero Shader Drift Rule** and the carved-SDF status-stage rules in `.agents/skills/gamoventure-procedural-craft/SKILL.md`: never replace or mimic the procedural backdrop with ad-hoc Canvas 2D dot emitters or unrelated particle libraries; extend `lib/procedural-ink.ts` strictly via uniforms and textures (`uVoidMask` Euclidean SDF, `uVoidStrength`, `uFieldLift`, `uVoidRimBoost`, `uVoidScrollY`, `uPointer`) so every route shares one unbroken engraving and stippled-grain texture.
+- **SiteParticleField:** Full-viewport fixed WebGL canvas executing a quarter-resolution (`0.25x` FBO) 8-seed Voronoi distance pre-pass with vertex warp noise, smooth $C^\infty$ cursor radial lens expansion, and velocity-damped fluid wake (`uPointerVel`), followed by a full-resolution composite pass applying dual cubic-Bezier cross-hatching (`[0.22, 0, 0.34, 1]` and `[0.42, 0, 0.2, 1]`), multiplicative white noise, stippled grain, optional negative-space carved void masks (`404` / `500`), and a `2000x1` 1D LUT mapped across the 7-stop Espresso-Coral-Amber palette. Pauses automatically on `document.hidden` and renders a calm static frame under `prefers-reduced-motion: reduce`.
 - **HeroWordmark:** Auto-fits `GAMOVENTURE` in `Megrim` across `92%-96%` of the inner hero width, samples glyph alpha with stratified sub-cell jitter to prevent moire, and renders thousands of `gl.POINTS` particles that scatter with radial burst + curl swirl + cursor velocity wake, heating from `Paper Bright` (`#FBFAF7`) through `Golden Apricot` (`#FFB36B`) to `Coral Ember` (`#FF764D`) before springing back to exact `Megrim` coordinates. Pauses off-screen via `IntersectionObserver` and falls back seamlessly to a semantic `<h1>` when reduced motion is enabled or WebGL is unavailable.
 
-### LiveSiteViewport (Interactive Client Proof Frame)
-- **Structure:** Sharp `0px` browser frame embedding live commissioned client sites (`1440x900` scaled dynamically via `ResizeObserver` inside a `16:10` stage). Top control bar uses `Deep Slate Petrol` (`#072A36`) / `Espresso Ink` (`#140A06`) chrome with a `6px` `Coral Ember` (`#FF764D`) live dot, domain label in `Cool Mist Blue-Teal` (`#9AC7D1`), and `44px`-tall `Interact` (`aria-pressed`, `Prussian Teal` `#0B4C5F` active fill) and `Open` external link controls so page scrolling is never hijacked accidentally by embedded iframes.
+### Client Showcase System (`ClientWorkPortal.tsx`, `WorkShowcaseIndex.tsx`, `CaseWalkthroughVideo.tsx`)
+- **Structure:** Shared via `components/useShowcaseMedia.ts`. On `/`, `/work`, and `/work/[slug]`, AlmaRise D Brand (`14px` native radius on `#2C1428`) and KarmaRise D Global (`8px` radius on `#182D20`) play muted, visibility-paused desktop/mobile `.mp4` walkthroughs paired with `44×44px` Play/Pause buttons (using dynamic `aria-label` without conflicting `aria-pressed`) and deterministic `prefers-reduced-motion: reduce` `.webp` poster fallbacks, while Shree Maruti Transport Service renders its sharp `0px` panoramic `.webp` frame.
+
+### Agent Specification (`/for-ai`)
+- **Structure:** Uses the same dark smoked obsidian glass (`--obsidian-scrim`) and Slate-Petrol (`--petrol-veil`) surface vocabulary as the rest of the site — zero white paper cards and zero `4px` side-tab accent borders. All three specification tables sit inside keyboard-focusable scroll regions (`tabIndex={0} role="region"`) and render explicit mobile column labels (`<= 720px`) while preserving screen-reader `<thead>` semantics.
 
 ## Do's and Don'ts
 
@@ -299,5 +316,6 @@ Every interactive component feels **sharp, tactile, and architectural**: immedia
 - **Don't** wrap sections in floating white rounded SaaS cards, apply outer drop shadows or hard-offset block shadows (`24px 30px 0`) to resting containers, or paint two-axis CSS hairline grid backgrounds.
 - **Don't** set any copy other than the `GAMOVENTURE` brand wordmark in `Megrim`.
 - **Don't** stack uppercase eyebrow kickers above standard section `<h2>` headings, add decorative `01 / 02 / 03` sequence numbers to non-procedural lists, place duration tags (like `(1 min)`) inside CTA button labels, or render visible explanatory captions beneath photographs.
-- **Don't** render raw Unicode arrow characters (`↗`, `↘`) in place of inline SVG icons, or hardcode ad-hoc hex/`rgba()` literals outside semantic tokens.
+- **Don't** put client showcases inside uniform robotic SaaS cards, third-party embedded iframes, or overlaid sandbox toolbars; keep frameless silent showcase videos (with explicit pause controls and reduced-motion posters) and Shree Maruti's crisp panoramic frame unified across `/`, `/work`, and `/work/[slug]`.
+- **Don't** render raw Unicode arrow characters (`↗`, `↘`) in place of inline SVG icons (`components/ArrowIcon.tsx`), or hardcode ad-hoc hex/`rgba()` literals outside semantic tokens.
 - **Don't** reintroduce discontinuous `normalize()` cursor pinches or dark Voronoi cross-hatch cutouts into the `SiteParticleField` cursor lens shader, or clip display headings with `overflow: clip` below `line-height: 1.14` without `0.24em` bottom descender headroom.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import { contact } from "@/components/siteContent";
@@ -15,9 +16,17 @@ export default function TermsPage() {
   return (
     <SitePage>
       <PageHero
+        compact
         title={<>Terms of use for the Gamoventure website.</>}
         copy="These terms govern your use of www.gamoventure.in, studio project inquiries, intellectual property, and published interactive browser studies."
         aside={<p>Effective 4 December 2026</p>}
+      />
+      <Breadcrumbs
+        dark
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Terms" },
+        ]}
       />
       <article className="legal-page page-shell">
         <section><h2>Website purpose</h2><p>This website introduces Gamoventure, our brand, web, and visual studio practice, commissioned work, and ways to start a conversation. Its content is general information and is not a binding offer or quotation.</p></section>

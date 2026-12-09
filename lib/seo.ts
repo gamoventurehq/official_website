@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const productionOrigin = "https://www.gamoventure.in";
 export const linkedinUrl = "https://www.linkedin.com/company/gamoventure";
-export const siteLastUpdated = "2026-12-08";
-export const siteLastUpdatedDisplay = "8 December 2026";
+export const siteLastUpdated = "2026-12-09";
+export const siteLastUpdatedDisplay = "9 December 2026";
 export const privacyEffectiveDate = "2026-12-08";
 export const termsEffectiveDate = "2026-12-04";
 
@@ -46,7 +46,11 @@ export function pageMetadata(
     description,
     alternates: {
       canonical,
-      ...(path === "/" ? { types: { "text/plain": `${siteOrigin}/llms.txt` } } : {}),
+      ...(path === "/"
+        ? { types: { "text/plain": `${siteOrigin}/llms.txt` } }
+        : path === "/for-ai"
+          ? { types: { "text/plain": `${siteOrigin}/llms-full.txt` } }
+          : {}),
     },
     openGraph: {
       title: socialTitle,

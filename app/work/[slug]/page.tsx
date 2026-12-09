@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { CaseWalkthroughVideo } from "@/components/CaseWalkthroughVideo";
 import { ContactCTA } from "@/components/ContactCTA";
 import { JsonLd } from "@/components/JsonLd";
-import { LiveSiteViewport } from "@/components/LiveSiteViewport";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import {
@@ -71,7 +72,7 @@ export default async function ClientWorkDetailPage({ params }: Props) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Visit {client.domain} <i aria-hidden="true">↗</i>
+                Visit {client.domain} <ArrowIcon />
               </a>
             </p>
             <p className="hero-updated">Last updated {siteLastUpdatedDisplay}</p>
@@ -89,11 +90,12 @@ export default async function ClientWorkDetailPage({ params }: Props) {
       />
 
       <section className="chapter work-index-chapter">
-        <div className="page-shell case-viewport-shell reveal-block">
-          <LiveSiteViewport
+        <div className="page-shell case-viewport-shell case-media-stack reveal-block">
+          <CaseWalkthroughVideo
+            slug={client.slug}
             title={client.name}
             domain={client.domain}
-            href={client.href}
+            media={client.portalMedia}
           />
         </div>
       </section>

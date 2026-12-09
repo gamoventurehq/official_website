@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { linkedinUrl, pageMetadata } from "@/lib/seo";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
@@ -45,7 +46,9 @@ export default function ContactPage() {
               <a href={`tel:${contact.phoneHref}`}><span>Telephone</span><strong>{contact.phoneDisplay}</strong></a>
             </div>
             <p className="contact-availability">Remote-first · Collaborating across India and internationally</p>
-            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">Follow Gamoventure on LinkedIn</a>
+            <a className="text-link contact-social-link" href={linkedinUrl} target="_blank" rel="noopener noreferrer">
+              Follow Gamoventure on LinkedIn <ArrowIcon />
+            </a>
           </div>
           <noscript><style>{".contact-form { display: none; }"}</style><p>To send an inquiry without JavaScript, email <a href={`mailto:${contact.email}`}>{contact.email}</a> or use the contact options above.</p></noscript>
           <ContactForm />

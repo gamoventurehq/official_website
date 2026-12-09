@@ -9,6 +9,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   redirects() {
     return [
       {
@@ -62,6 +65,16 @@ const nextConfig: NextConfig = {
       {
         source: "/:file(llms\\.txt|llms-full\\.txt|pricing\\.md)",
         headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+      },
+      {
+        source: "/for-ai",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms-full.txt>; rel="alternate"; type="text/plain", </llms.txt>; rel="alternate"; type="text/plain", </pricing.md>; rel="alternate"; type="text/plain"',
+          },
+        ],
       },
     ];
   },

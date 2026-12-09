@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowIcon } from "./ArrowIcon";
 import { whatsappLink } from "./siteContent";
 
 type ContactCTAProps = {
@@ -21,12 +22,12 @@ export function ContactCTA({
       <div className="page-shell closing-panel reveal-block">
         <div>
           {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-          <h2>{title}</h2>
+          <h2 className="open-heading">{title}</h2>
           <p>{body}</p>
         </div>
         <div className="closing-actions">
-          <Link className="button button-light" href="/contact">
-            {ctaLabel} <span aria-hidden="true">↗</span>
+          <Link className="button button-coral" href="/contact">
+            {ctaLabel} <ArrowIcon />
           </Link>
           <a
             className="text-link closing-whatsapp"
@@ -34,7 +35,7 @@ export function ContactCTA({
             target="_blank"
             rel="noopener noreferrer"
           >
-            Or message on WhatsApp <i aria-hidden="true">↗</i>
+            Or message on WhatsApp <ArrowIcon />
           </a>
         </div>
       </div>

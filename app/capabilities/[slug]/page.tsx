@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonTableSection } from "@/components/ComparisonTableSection";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -143,7 +144,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
                   </ul>
                   <div className="client-work-links">
                     <Link className="text-link" href={`/work/${client.slug}`}>
-                      Read case breakdown <i aria-hidden="true">↗</i>
+                      Read case study <ArrowIcon />
                     </Link>
                     <a
                       className="text-link"
@@ -151,7 +152,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Visit {client.domain} <i aria-hidden="true">↗</i>
+                      Visit {client.domain} <ArrowIcon />
                     </a>
                   </div>
                 </article>

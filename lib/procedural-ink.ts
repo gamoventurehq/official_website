@@ -22,19 +22,19 @@ export const MESH_SEGMENTS = 32;
 export const VORONOI_RESOLUTION_SCALE = 0.25;
 
 /**
- * Gamoventure orange-obsidian palette for the 1D gradient map.
- * Dark Voronoi lobes settle into obsidian charcoal, cross-hatched midtones glow in
- * terracotta and ember orange, and stippled grain peaks lift into warm apricot cream.
+ * Gamoventure molten-ember obsidian palette for the 1D gradient map.
+ * Preserves vibrant coral-orange engraving and stippled grain while trimming the harsh
+ * pale-peach glare ceiling (#ffb36b/#ffd7b4) so particles stay rich and luminous.
  */
 export const GAMOVENTURE_ORANGE_GRADIENT: readonly GradientStop[] = [
   { offset: 0.0, hex: "#0a0807" },
-  { offset: 0.28, hex: "#130c09" },
-  { offset: 0.48, hex: "#471608" },
-  { offset: 0.64, hex: "#a63210" },
-  { offset: 0.78, hex: "#eb5923" },
-  { offset: 0.89, hex: "#ff7b4d" },
-  { offset: 0.96, hex: "#ff9c6e" },
-  { offset: 1.0, hex: "#ffd5bc" },
+  { offset: 0.25, hex: "#140a06" },
+  { offset: 0.44, hex: "#63200a" },
+  { offset: 0.6, hex: "#a83c13" },
+  { offset: 0.76, hex: "#e05b2b" },
+  { offset: 0.88, hex: "#f4723e" },
+  { offset: 0.96, hex: "#ff8852" },
+  { offset: 1.0, hex: "#ffa16a" },
 ];
 
 /**
@@ -54,6 +54,29 @@ export const VORONOI_SEEDS: readonly VoronoiSeedConfig[] = [
 
 export const STROKE_A_EASE: CubicBezier = [0.22, 0.0, 0.34, 1.0];
 export const STROKE_B_EASE: CubicBezier = [0.42, 0.0, 0.2, 1.0];
+
+export type VoidStagePreset = {
+  readonly orangeFloor: number;
+  readonly edgeFlowAmp: number;
+  readonly spreadRatio: number;
+  readonly centerYDesktop: number;
+  readonly centerYMobile: number;
+};
+
+/**
+ * Canonical uniform preset for negative-space carved status pages (404 / 500)
+ * rendered directly inside the flowing Propagande procedural organic ink shader.
+ * The whole viewport stays blanketed in flowing molten orange engraving and stippled
+ * grain while the true Euclidean SDF of 404/500 carves the dark void and lets drifting
+ * Voronoi lobes, vertex Simplex noise, and pointer wake break organically across its edges.
+ */
+export const DEFAULT_VOID_PRESET: VoidStagePreset = {
+  orangeFloor: 0.46,
+  edgeFlowAmp: 0.34,
+  spreadRatio: 0.14,
+  centerYDesktop: 0.44,
+  centerYMobile: 0.36,
+};
 
 function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
@@ -221,6 +244,136 @@ export function buildPlaneMesh(segments = MESH_SEGMENTS): {
   }
 
   return { positions, uvs, indices };
+}
+
+const INF_DIST = 1e12;
+
+function edt1d(
+  f: Float32Array,
+  n: number,
+  v: Int32Array,
+  z: Float32Array,
+  out: Float32Array,
+): void {
+  let k = 0;
+  v[0] = 0;
+  z[0] = -INF_DIST;
+  z[1] = INF_DIST;
+
+  for (let q = 1; q < n; q += 1) {
+    let s = 0;
+    while (k >= 0) {
+      const vk = v[k];
+      s = ((f[q] + q * q) - (f[vk] + vk * vk)) / (2 * q - 2 * vk);
+      if (s <= z[k]) k -= 1;
+      else break;
+    }
+    k += 1;
+    v[k] = q;
+    z[k] = s;
+    z[k + 1] = INF_DIST;
+  }
+
+  k = 0;
+  for (let q = 0; q < n; q += 1) {
+    while (z[k + 1] < q) k += 1;
+    const dx = q - v[k];
+    out[q] = dx * dx + f[v[k]];
+  }
+}
+
+function edt2d(binaryMask: Uint8Array, width: number, height: number, targetValue: number): Float32Array {
+  const total = width * height;
+  const grid = new Float32Array(total);
+  for (let i = 0; i < total; i += 1) {
+    grid[i] = binaryMask[i] === targetValue ? 0 : INF_DIST;
+  }
+
+  const maxDim = Math.max(width, height);
+  const f = new Float32Array(maxDim);
+  const out = new Float32Array(maxDim);
+  const v = new Int32Array(maxDim);
+  const z = new Float32Array(maxDim + 1);
+
+  // Transform along columns
+  for (let x = 0; x < width; x += 1) {
+    for (let y = 0; y < height; y += 1) {
+      f[y] = grid[y * width + x];
+    }
+    edt1d(f, height, v, z, out);
+    for (let y = 0; y < height; y += 1) {
+      grid[y * width + x] = out[y];
+    }
+  }
+
+  // Transform along rows
+  for (let y = 0; y < height; y += 1) {
+    const row = y * width;
+    for (let x = 0; x < width; x += 1) {
+      f[x] = grid[row + x];
+    }
+    edt1d(f, width, v, z, out);
+    for (let x = 0; x < width; x += 1) {
+      grid[row + x] = Math.sqrt(Math.max(0, out[x]));
+    }
+  }
+
+  return grid;
+}
+
+/**
+ * Computes an exact O(W * H) Euclidean Signed Distance Field in pixels from a
+ * normalized [0, 1] glyph alpha mask:
+ * - negative values lie inside the carved numeral void
+ * - 0 sits on the geometric contour
+ * - positive values extend outward into the molten orange field
+ */
+export function computeSignedDistanceField(
+  alphaMask: Float32Array,
+  width: number,
+  height: number,
+): Float32Array {
+  const total = width * height;
+  if (total <= 0) return new Float32Array(0);
+
+  const binary = new Uint8Array(total);
+  for (let i = 0; i < total; i += 1) {
+    binary[i] = alphaMask[i] >= 0.5 ? 1 : 0;
+  }
+
+  const distToInside = edt2d(binary, width, height, 1);
+  const distToOutside = edt2d(binary, width, height, 0);
+  const signed = new Float32Array(total);
+  for (let i = 0; i < total; i += 1) {
+    signed[i] = distToInside[i] - distToOutside[i];
+  }
+  return signed;
+}
+
+/**
+ * Packs a true Euclidean Signed Distance Field into a 2D RGBA Uint8Array for gl.texImage2D:
+ * - R: normalized signed distance in [0, 1] (0.5 = glyph contour, <0.5 = dark void, >0.5 = orange field)
+ * - G: crisp anti-aliased glyph alpha
+ */
+export function packVoidMaskRgba(
+  alphaMask: Float32Array,
+  width: number,
+  height: number,
+  spreadPx = 48,
+): Uint8Array {
+  const total = width * height;
+  const sdf = computeSignedDistanceField(alphaMask, width, height);
+  const safeSpread = Math.max(4, spreadPx);
+  const rgba = new Uint8Array(total * 4);
+  for (let i = 0; i < total; i += 1) {
+    const offset = i * 4;
+    const normalizedSdf = clamp01(0.5 + (sdf[i] / safeSpread) * 0.5);
+    rgba[offset] = Math.round(normalizedSdf * 255);
+    rgba[offset + 1] = Math.round(clamp01(alphaMask[i]) * 255);
+    rgba[offset + 2] = 0;
+    rgba[offset + 3] = 255;
+  }
+  return rgba;
 }
 
 const SIMPLEX_3D_GLSL = `
@@ -393,6 +546,7 @@ uniform float uTime;
 varying vec2 vUv;
 varying float vInkMask;
 varying float vGrainMask;
+varying vec2 vVoidWarp;
 
 ${SIMPLEX_3D_GLSL}
 
@@ -417,6 +571,13 @@ void main() {
   vInkMask = remapClamp(rawInk, -0.6, 2.0, 0.0, 1.0);
   vGrainMask = easeInOut5(remapClamp(rawGrain, -0.6, 0.4, 0.2, 1.0));
 
+  // Vertex-stage organic flow warp breaks the carved 404/500 SDF edges fluidly in sync with the ink.
+  vec3 voidWarpCoord = vec3(aUv * 2.8 + vec2(41.3, -19.7), uTime * 0.16);
+  vVoidWarp = vec2(
+    snoise(voidWarpCoord),
+    snoise(voidWarpCoord + vec3(13.9, 27.1, 7.3))
+  );
+
   gl_Position = vec4(aPosition, 0.0, 1.0);
 }
 `;
@@ -428,6 +589,7 @@ uniform sampler2D uVoronoiTex;
 uniform sampler2D uEaseA;
 uniform sampler2D uEaseB;
 uniform sampler2D uGradientMap;
+uniform sampler2D uVoidMask;
 
 uniform vec2 uResolution;
 uniform float uStrokeWidth;
@@ -439,10 +601,18 @@ uniform float uStrokeGrain;
 uniform float uEdge;
 uniform float uGrainGain;
 uniform float uCalmFactor;
+uniform float uVoidStrength;
+uniform float uFieldLift;
+uniform float uVoidRimBoost;
+uniform float uVoidScrollY;
+uniform vec2 uPointer;
+uniform vec2 uPointerVel;
+uniform float uPointerStrength;
 
 varying vec2 vUv;
 varying float vInkMask;
 varying float vGrainMask;
+varying vec2 vVoidWarp;
 
 float hash12(vec2 p) {
   vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -459,30 +629,90 @@ void main() {
   float voronoiLevel = texture2D(uVoronoiTex, vUv).r;
   vec2 px = gl_FragCoord.xy;
 
+  // Multiplicative per-pixel white noise keeps 0 grooves solid while fracturing ridges.
+  float hash = hash12(floor(px) + uSeed);
+
+  // Optional negative-space carved SDF void (404 / 500):
+  // The whole viewport stays blanketed in flowing molten orange engraving and stippled grain,
+  // while drifting Voronoi lobes, vertex Simplex warp, and cursor lens wake flow directly
+  // through and break the edges of 404/500 into the dark void.
+  float voidStrength = clamp(uVoidStrength, 0.0, 1.0);
+  float fieldLevel = voronoiLevel;
+  float voidInteriorMask = 0.0;
+
+  if (voidStrength > 0.001) {
+    float aspect = uResolution.x / max(uResolution.y, 1.0);
+    vec2 aspectScale = aspect >= 1.0 ? vec2(aspect, 1.0) : vec2(1.0, 1.0 / aspect);
+    vec2 fromPointer = (vUv - uPointer) * aspectScale;
+    float pointerDistSq = dot(fromPointer, fromPointer);
+    float pointerLens = exp(-pointerDistSq * 5.2) * uPointerStrength;
+    vec2 pointerPush = (fromPointer * (0.042 * pointerLens)) / aspectScale;
+    vec2 pointerWake = uPointerVel * (0.048 * exp(-pointerDistSq * 5.5) * uPointerStrength);
+
+    float voidY = (1.0 - vUv.y) + uVoidScrollY;
+    vec2 sdfUv = vec2(vUv.x, voidY)
+      + vVoidWarp * vec2(0.009, 0.011)
+      + vec2(-pointerPush.x - pointerWake.x, pointerPush.y + pointerWake.y);
+
+    float signedDist = 1.0;
+    if (sdfUv.x >= 0.0 && sdfUv.x <= 1.0 && sdfUv.y >= 0.0 && sdfUv.y <= 1.0) {
+      float sdfSample = texture2D(uVoidMask, sdfUv).r;
+      signedDist = (sdfSample - 0.5) * 2.0;
+    }
+
+    // Drifting Voronoi rivers & slow ink territory push orange tongues into the 404 edges,
+    // breaking straight contours organically while preserving the dark core of each numeral.
+    float edgeFlow = (voronoiLevel - 0.42) * uVoidRimBoost
+      + (vInkMask - 0.35) * 0.18
+      + pointerLens * 0.14;
+    float flowedDist = signedDist + edgeFlow;
+
+    // Smooth transition band feeds directly into Bezier cross-hatching + pixel-dithered grain!
+    float voidOpen = smoothstep(-0.26, 0.28, flowedDist);
+    float flowingOrange = mix(uFieldLift, 0.94, 0.30 + 0.70 * voronoiLevel);
+    float voidField = flowingOrange * voidOpen;
+
+    fieldLevel = mix(voronoiLevel, voidField, voidStrength);
+    voidInteriorMask = (1.0 - smoothstep(-0.34, -0.02, flowedDist + (hash - 0.5) * 0.1)) * voidStrength;
+  }
+
   // Synthetic engraving: slanted straight hatching multiplied by curved hatching.
   float strokeA = pattern(px.x + px.y * uSlant, uEaseA);
   float curveBase = (vUv.y - 0.9) * length(uResolution) * 0.5;
   float strokeB = pattern(curveBase * (vUv.x + 1.2), uEaseB);
   float strokes = strokeA * strokeB;
 
-  // Multiplicative per-pixel white noise keeps 0 grooves solid while fracturing ridges.
-  float hash = hash12(floor(px) + uSeed);
   float whiteNoise = hash * uNoiseAmp;
   float strokeNoise = strokes * whiteNoise;
 
   // Tone to engraved ink strokes.
-  float inkDepth = clamp(voronoiLevel + vInkMask * uInkGain, 0.0, 0.85) - hash * uStrokeGrain;
+  float inkDepth = clamp(fieldLevel + vInkMask * uInkGain, 0.0, 0.85) - hash * uStrokeGrain;
   float ink = smoothstep(strokeNoise, strokeNoise + uEdge, inkDepth);
 
   // Pure stippled grain layer and per-pixel dithered handoff.
-  float lifted = mix(0.1, 1.0, clamp(voronoiLevel + mix(uGrainGain, 0.0, vGrainMask), 0.0, 1.0));
+  float lifted = mix(0.1, 1.0, clamp(fieldLevel + mix(uGrainGain, 0.0, vGrainMask), 0.0, 1.0));
   float grainFactor = mix(0.8, 1.8, hash);
   float grainyLevel = lifted * grainFactor;
   float grain = clamp((smoothstep(0.12, 1.0, grainyLevel) + hash * 0.2) / 1.2, 0.0, 1.0);
 
   float value = mix(ink, grain, clamp(grainyLevel, 0.0, 1.0));
-  // Settle bright ridges slightly in lower reading chapters while keeping ember particles alive.
-  value *= mix(1.0, 0.72, clamp(uCalmFactor, 0.0, 1.0));
+  // Keep the opening hero and carved-void stages vibrant in molten coral-orange; as the
+  // visitor scrolls into reading chapters, calm the center reading corridor into roasted
+  // espresso-ember while letting luminous coral ridges breathe cleanly along the margins.
+  float calm = clamp(uCalmFactor, 0.0, 1.0);
+  float edgeDist = abs(vUv.x - 0.5) * 2.0;
+  float corridorCalm = smoothstep(1.0, 0.66, edgeDist);
+  float crestKeep = smoothstep(0.62, 0.96, value);
+  float marginGain = mix(mix(1.0, 0.52, calm), mix(1.0, 0.62, calm), crestKeep);
+  float centerGain = mix(1.0, 0.42, calm);
+  value *= mix(marginGain, centerGain, corridorCalm);
+
+  // Settle the deep core of 404/500 cleanly into pure dark void (#0A0807) while leaving
+  // the outer breaking edge completely driven by cross-hatching and stippled grain.
+  if (voidInteriorMask > 0.001) {
+    value *= 1.0 - voidInteriorMask;
+  }
+
   vec3 color = texture2D(uGradientMap, vec2(clamp(value, 0.0, 1.0), 0.5)).rgb;
 
   gl_FragColor = vec4(color, 1.0);

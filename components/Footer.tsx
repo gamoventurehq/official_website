@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowIcon } from "./ArrowIcon";
+import { BrandMark } from "./BrandMark";
 import { capabilities, contact } from "./siteContent";
 import { linkedinUrl } from "@/lib/seo";
 
@@ -9,7 +10,7 @@ export function Footer() {
       <div className="page-shell footer-primary">
         <div>
           <Link className="wordmark footer-wordmark" href="/" aria-label="Gamoventure home">
-            <Image src="/logos/symbol.png" alt="" width={38} height={38} />
+            <BrandMark variant="footer" size={34} />
             <span className="brand-wordmark">Gamoventure</span>
           </Link>
           <p>Independent brand, web, and visual studio building cohesive presence under one roof.</p>
@@ -22,7 +23,7 @@ export function Footer() {
           <Link href="/contact">Contact</Link>
         </div>
         <div className="footer-nav">
-          <span>Services</span>
+          <span>Practice areas</span>
           {capabilities.map((capability) => (
             <Link href={`/capabilities/${capability.slug}`} key={capability.slug}>
               {capability.navTitle}
@@ -32,9 +33,9 @@ export function Footer() {
         <div className="footer-nav">
           <span>Start a conversation</span>
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          <a href={contact.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href={contact.whatsappHref} target="_blank" rel="noreferrer">WhatsApp <ArrowIcon /></a>
           <a href={`tel:${contact.phoneHref}`}>{contact.phoneDisplay}</a>
-          <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowIcon /></a>
         </div>
       </div>
       <div className="page-shell footer-legal">
@@ -42,8 +43,7 @@ export function Footer() {
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
-          <a href="/llms.txt">LLMs.txt</a>
-          <a href="/pricing.md">Scope guide</a>
+          <Link href="/for-ai">For AI</Link>
         </div>
       </div>
     </footer>

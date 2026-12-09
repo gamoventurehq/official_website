@@ -15,7 +15,7 @@ The production origin is `https://www.gamoventure.in` (apex `gamoventure.in` red
 
 ## Search, sharing, and AI readiness
 
-Every public page has its own canonical URL, description, and Open Graph/Twitter preview. `/sitemap.xml` lists all 14 public routes with `lastmod` dates; `/robots.txt` permits public pages and search/AI discovery crawlers while excluding `/api/`. Structured data includes `Organization`, `WebSite`, `BreadcrumbList`, `OfferCatalog`, `Service`, `CreativeWork`, and `FAQPage`. Machine-readable studio references are served at `/llms.txt`, `/llms-full.txt`, and `/pricing.md`. Retired routes (`/services`, `/services/:slug`, `/work/egg-express-pos`, and `/work/procedural-ink-engine`) redirect permanently (`308`), and unmatched routes render `app/not-found.tsx` with recovery links.
+Every public page has its own canonical URL, description, and Open Graph/Twitter preview. `/sitemap.xml` lists all 15 public routes with `lastmod` dates; `/robots.txt` permits public pages and search/AI discovery crawlers while excluding `/api/`. Structured data includes `Organization`, `WebSite`, `BreadcrumbList`, `OfferCatalog`, `Service`, `CreativeWork`, and `FAQPage`. Machine-readable studio references are served at `/for-ai`, `/llms.txt`, `/llms-full.txt`, and `/pricing.md`. Retired routes (`/services`, `/services/:slug`, `/work/egg-express-pos`, and `/work/procedural-ink-engine`) redirect permanently (`308`), and unmatched routes render `app/not-found.tsx` with recovery links.
 
 ## Contact form delivery
 

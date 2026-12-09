@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { offerCatalogJsonLd, pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
+import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonTableSection } from "@/components/ComparisonTableSection";
 import { ContactCTA } from "@/components/ContactCTA";
@@ -63,7 +64,7 @@ export default function CapabilitiesPage() {
                 <ul>{capability.deliverables.map((item) => <li key={item}>{item}</li>)}</ul>
                 <div className="capability-detail-actions">
                   <Link className="text-link capability-detail-link" href={`/capabilities/${capability.slug}`}>
-                    Explore {capability.navTitle.toLowerCase()} <i aria-hidden="true">↗</i>
+                    Explore {capability.navTitle.toLowerCase()} <ArrowIcon />
                   </Link>
                 </div>
               </article>
@@ -110,6 +111,11 @@ export default function CapabilitiesPage() {
       <section className="service-page-body">
         <div className="page-shell service-reading">
           <FaqSection heading="Questions before we start." faqs={studioFaqs} />
+          <nav className="service-links" aria-label="Continue exploring Gamoventure">
+            <Link href="/work">View selected client work</Link>
+            <Link href="/about">Read about the studio</Link>
+            <Link href="/contact">Start a project</Link>
+          </nav>
         </div>
       </section>
 

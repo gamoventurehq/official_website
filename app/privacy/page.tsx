@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import { contact } from "@/components/siteContent";
@@ -15,9 +16,17 @@ export default function PrivacyPage() {
   return (
     <SitePage>
       <PageHero
+        compact
         title={<>How Gamoventure handles inquiry information.</>}
         copy="This privacy notice explains what personal and project information Gamoventure collects through www.gamoventure.in, how inquiries are delivered and retained, and how to request deletion."
         aside={<p>Effective 8 December 2026</p>}
+      />
+      <Breadcrumbs
+        dark
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Privacy" },
+        ]}
       />
       <article className="legal-page page-shell">
         <section><h2>Information you choose to provide</h2><p>When you contact us, you may provide your name, company or project name, email address, phone number, project brief, target window, budget readiness, and preferred contact method.</p></section>

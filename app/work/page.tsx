@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactCTA } from "@/components/ContactCTA";
-import { LiveSiteViewport } from "@/components/LiveSiteViewport";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
+import { WorkShowcaseIndex } from "@/components/WorkShowcaseIndex";
 import { clientWorks } from "@/components/siteContent";
 
 export const metadata: Metadata = pageMetadata(
@@ -18,11 +17,12 @@ export default function WorkPage() {
   return (
     <SitePage>
       <PageHero
-        title={<>Selected brand identities and client websites.</>}
-        copy="Brand identities built from scratch and custom websites engineered directly with each founder and operating team."
+        compact
+        title="Selected work."
+        copy="Brand identities and custom websites built from scratch."
         aside={
           <div>
-            <p>Each project opens in a live above-the-fold browser slice alongside a dedicated case breakdown and direct site link.</p>
+            <p>Three live builds across manufacturing, craft textiles, and industrial logistics.</p>
             <p className="hero-updated">Last updated {siteLastUpdatedDisplay}</p>
           </div>
         }
@@ -36,53 +36,14 @@ export default function WorkPage() {
         ]}
       />
 
-      <section className="chapter work-index-chapter">
-        <div className="page-shell work-stack">
-          <header className="chapter-heading reveal-block">
-            <h2>Commissioned brand and web builds.</h2>
-            <p>Real-world manufacturing, craft, and logistics businesses shaped from identity through live production websites.</p>
-          </header>
-
-          <div className="client-work-list">
-            {clientWorks.map((client) => (
-              <article className="client-work-feature reveal-block" id={client.slug} key={client.slug}>
-                <div className="client-work-feature-main">
-                  <p className="status-line"><span /> {client.category}</p>
-                  <h3>{client.name}</h3>
-                  <p className="client-work-lead">{client.summary}</p>
-                  <p className="client-work-detail">{client.detail}</p>
-                  <ul className="client-work-tags">
-                    {client.highlights.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                  <div className="client-work-links">
-                    <Link className="text-link" href={`/work/${client.slug}`}>
-                      Read case breakdown <i aria-hidden="true">↗</i>
-                    </Link>
-                    <a
-                      className="text-link"
-                      href={client.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Visit {client.domain} <i aria-hidden="true">↗</i>
-                    </a>
-                  </div>
-                </div>
-                <div className="client-work-feature-visual">
-                  <LiveSiteViewport
-                    title={client.name}
-                    domain={client.domain}
-                    href={client.href}
-                  />
-                </div>
-              </article>
-            ))}
-          </div>
+      <section className="chapter work-gallery-chapter" aria-label="Client showcase">
+        <div className="page-shell">
+          <WorkShowcaseIndex clients={clientWorks} />
         </div>
       </section>
 
       <ContactCTA
-        title="Want to build a cohesive brand and web presence?"
+        title="Building something of your own?"
         whatsappPrefill="Hi Gamoventure, I looked through your selected work and want to discuss a project."
       />
     </SitePage>

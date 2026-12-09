@@ -37,6 +37,13 @@ test("each page gets its own canonical and complete social preview", () => {
   assert.ok(metadata.openGraph?.images);
   assert.equal(organization.sameAs[0], "https://www.linkedin.com/company/gamoventure");
   assert.equal(website.publisher["@id"], `${origin}/#organization`);
+
+  const aiPage = pageMetadata(
+    "/for-ai",
+    "For AI: Complete Studio Reference",
+    "Complete machine-readable and structured reference for Gamoventure: brand identity, flagship websites, visual production, social presence, scope, and work.",
+  );
+  assert.equal(aiPage.alternates?.types?.["text/plain"], `${origin}/llms-full.txt`);
 });
 
 test("structured data helpers emit valid schema objects and escape angle brackets", () => {

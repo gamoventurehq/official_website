@@ -2,12 +2,18 @@ import type { ReactNode } from "react";
 import { Footer } from "./Footer";
 import { Navbar } from "./Navbar";
 import { PortfolioMotion } from "./PortfolioMotion";
-import { SiteParticleField } from "./SiteParticleField";
+import { SiteBackdropRouteSync } from "./SiteBackdropRouteSync";
 
-export function SitePage({ children }: { children: ReactNode }) {
+export function SitePage({
+  children,
+  voidText,
+}: {
+  children: ReactNode;
+  voidText?: string;
+}) {
   return (
     <div className="site-frame">
-      <SiteParticleField />
+      <SiteBackdropRouteSync voidText={voidText} />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <PortfolioMotion />
       <Navbar />

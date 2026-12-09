@@ -8,7 +8,12 @@ export function ComparisonTableSection({ table }: { table: ComparisonTable }) {
           <h2>{table.heading}</h2>
           <p>{table.intro}</p>
         </header>
-        <div className="comparison-table-wrap reveal-block">
+        <div
+          className="comparison-table-wrap reveal-block"
+          tabIndex={0}
+          role="region"
+          aria-label={table.heading}
+        >
           <table className="comparison-table">
             <thead>
               <tr>
