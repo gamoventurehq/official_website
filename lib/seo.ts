@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 export const productionOrigin = "https://www.gamoventure.in";
 export const linkedinUrl = "https://www.linkedin.com/company/gamoventure";
-export const siteLastUpdated = "2026-12-09";
-export const siteLastUpdatedDisplay = "9 December 2026";
+export const siteLastUpdated = "2026-12-10";
+export const siteLastUpdatedDisplay = "10 December 2026";
 export const privacyEffectiveDate = "2026-12-08";
 export const termsEffectiveDate = "2026-12-04";
 
@@ -59,7 +59,7 @@ export function pageMetadata(
       siteName: "Gamoventure",
       type,
       locale: "en_IN",
-      images: [{ url: imageUrl, alt: socialTitle }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: socialTitle }],
       ...(type === "article"
         ? {
             publishedTime: options.publishedTime,
@@ -86,6 +86,11 @@ export const organization = {
     "Gamoventure is an independent brand, web, and visual studio based in India, building brand identities from scratch, custom websites, physical and AI-assisted studio visuals, and ongoing social presence.",
   email: "hello@gamoventure.in",
   telephone: "+918080251000",
+  slogan: "Brands, websites, and visuals built under one roof.",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "IN",
+  },
   areaServed: [{ "@type": "Country", name: "India" }, "Worldwide"],
   contactPoint: {
     "@type": "ContactPoint",
@@ -200,15 +205,82 @@ export function creativeWorkJsonLd(work: {
   path: string;
   liveUrl: string;
   keywords: readonly string[];
+  image?: string;
+  dateModified?: string;
+  video?: {
+    name: string;
+    description: string;
+    contentPath: string;
+    thumbnailPath: string;
+  };
 }) {
+  const canonicalUrl = new URL(work.path, siteOrigin).href;
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: work.name,
     description: work.description,
-    url: new URL(work.path, siteOrigin).href,
+    url: canonicalUrl,
     sameAs: [work.liveUrl],
     creator: { "@id": `${siteOrigin}/#organization` },
     keywords: work.keywords.join(", "),
+    ...(work.image ? { image: new URL(work.image, siteOrigin).href } : {}),
+    ...(work.dateModified ? { dateModified: work.dateModified } : {}),
+    ...(work.video
+      ? {
+          video: {
+            "@type": "VideoObject",
+            name: work.video.name,
+            description: work.video.description,
+            contentUrl: new URL(work.video.contentPath, siteOrigin).href,
+            thumbnailUrl: new URL(work.video.thumbnailPath, siteOrigin).href,
+            uploadDate: work.dateModified ?? siteLastUpdated,
+          },
+        }
+      : {}),
+  };
+}
+
+export function collectionPageJsonLd(page: {
+  name: string;
+  description: string;
+  path: string;
+  items: readonly { name: string; path: string; description: string }[];
+}) {
+  const canonicalUrl = new URL(page.path, siteOrigin).href;
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: page.name,
+    description: page.description,
+    url: canonicalUrl,
+    isPartOf: { "@id": `${siteOrigin}/#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: page.items.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: new URL(item.path, siteOrigin).href,
+        name: item.name,
+        description: item.description,
+      })),
+    },
+  };
+}
+
+export function webPageJsonLd(page: {
+  type: "AboutPage" | "ContactPage";
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": page.type,
+    name: page.name,
+    description: page.description,
+    url: new URL(page.path, siteOrigin).href,
+    isPartOf: { "@id": `${siteOrigin}/#website` },
+    about: { "@id": `${siteOrigin}/#organization` },
   };
 }

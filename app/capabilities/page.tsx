@@ -14,7 +14,7 @@ import { capabilities, studioComparisonTable, studioFaqs } from "@/components/si
 
 export const metadata: Metadata = pageMetadata(
   "/capabilities",
-  "Studio Practice & Services",
+  "Brand, Web & Visual Services",
   "Explore Gamoventure's four practices: brand identity from scratch, custom websites, physical and AI visual production, and ongoing social retainers.",
 );
 

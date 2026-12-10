@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
+import { collectionPageJsonLd, pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactCTA } from "@/components/ContactCTA";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import { WorkShowcaseIndex } from "@/components/WorkShowcaseIndex";
@@ -9,20 +10,34 @@ import { clientWorks } from "@/components/siteContent";
 
 export const metadata: Metadata = pageMetadata(
   "/work",
-  "Selected Client Work",
+  "Brand & Web Case Studies",
   "Explore brand identities from scratch and custom websites built by Gamoventure for KarmaRise D Global, AlmaRise D Brand, and Shree Maruti Transport.",
 );
 
 export default function WorkPage() {
   return (
     <SitePage>
+      <JsonLd
+        data={collectionPageJsonLd({
+          name: "Brand & Web Case Studies | Gamoventure",
+          description:
+            "Published brand identities from scratch and custom websites built by Gamoventure across cross-border manufacturing, artisan textiles, and industrial logistics.",
+          path: "/work",
+          items: clientWorks.map((client) => ({
+            name: client.name,
+            path: `/work/${client.slug}`,
+            description: client.summary,
+          })),
+        })}
+      />
+
       <PageHero
         compact
         title="Selected work."
-        copy="Brand identities and custom websites built from scratch."
+        copy="Brand identities and custom production websites engineered from scratch with founders and operating teams."
         aside={
           <div>
-            <p>Three live builds across manufacturing, craft textiles, and industrial logistics.</p>
+            <p>Live builds spanning cross-border manufacturing, sustainable textiles, and industrial logistics across India and Europe.</p>
             <p className="hero-updated">Last updated {siteLastUpdatedDisplay}</p>
           </div>
         }

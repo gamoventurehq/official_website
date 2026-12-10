@@ -11,8 +11,8 @@ import { capabilities, clientWorks, principles, processSteps } from "@/component
 
 export const metadata = pageMetadata(
   "/",
-  "Gamoventure | Brand, Web & Visual Studio",
-  "Independent studio in India building brand identities from scratch, custom websites, photo and AI-assisted visuals, and ongoing social presence.",
+  "Gamoventure | Brand Identity, Web & Visual Studio",
+  "Brand, web & visual studio in India crafting brand identities from scratch, custom Next.js websites, studio & AI visuals, and social presence.",
 );
 
 const homepagePortals = [
@@ -73,8 +73,8 @@ export default function Home() {
             <div className="capability-bento">
               {capabilities.map((capability, index) => (
                 <Link className={`capability-card capability-card-${index + 1} reveal-block`} href={`/capabilities/${capability.slug}`} key={capability.slug}>
-                  <span>{capability.title}</span>
-                  <h3>{capability.summary}</h3>
+                  <h3>{capability.title}</h3>
+                  <p className="capability-card-summary">{capability.summary}</p>
                   <i aria-hidden="true"><ArrowIcon /></i>
                 </Link>
               ))}
@@ -96,7 +96,7 @@ export default function Home() {
               {processSteps.map((step) => (
                 <article className="process-card reveal-block" key={step.title}>
                   <small className="process-step-counter">{step.step}</small>
-                  <span>{step.title}</span>
+                  <h3>{step.title}</h3>
                   <p>{step.copy}</p>
                 </article>
               ))}

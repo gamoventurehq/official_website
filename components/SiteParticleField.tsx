@@ -267,6 +267,17 @@ export function SiteParticleField({ voidText: initialVoidText }: SiteParticleFie
     const gl: WebGLRenderingContext | null = gl2 ?? canvas.getContext("webgl", contextOptions);
     if (!gl) return;
 
+    let isSoftwareRenderer = false;
+    try {
+      const debugRendererInfo = gl.getExtension("WEBGL_debug_renderer_info");
+      if (debugRendererInfo) {
+        const rendererName = String(gl.getParameter(debugRendererInfo.UNMASKED_RENDERER_WEBGL) ?? "");
+        isSoftwareRenderer = /swiftshader|llvmpipe|software|mesa offscreen|angle.*warp/i.test(rendererName);
+      }
+    } catch {
+      isSoftwareRenderer = false;
+    }
+
     const voronoiProgram = createProgram(gl, VORONOI_VERTEX_SHADER, VORONOI_FRAGMENT_SHADER);
     const compositeProgram = createProgram(gl, COMPOSITE_VERTEX_SHADER, COMPOSITE_FRAGMENT_SHADER);
     if (!voronoiProgram || !compositeProgram) {
@@ -481,8 +492,12 @@ export function SiteParticleField({ voidText: initialVoidText }: SiteParticleFie
       const rect = canvas.getBoundingClientRect();
       cssWidth = rect.width;
       cssHeight = rect.height;
-      // Keep crisp 2x DPR on mobile/tablet while capping desktop 4K/Retina at 1.5x to cut fillrate ~44%.
-      const maxDpr = cssWidth > 1280 ? 1.5 : 2;
+      // Cap software/mobile fillrate to preserve main-thread headroom while keeping desktop sharp.
+      const maxDpr = isSoftwareRenderer
+        ? 1
+        : cssWidth <= 768
+          ? 1.25
+          : 1.5;
       dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const nextWidth = Math.max(1, Math.round(cssWidth * dpr));
       const nextHeight = Math.max(1, Math.round(cssHeight * dpr));
@@ -620,47 +635,86 @@ export function SiteParticleField({ voidText: initialVoidText }: SiteParticleFie
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     let rafId = 0;
+    let frameTimerId = 0;
     let startTimestamp = performance.now();
     let lastDrawTimestamp = startTimestamp;
     let pausedElapsed = 0;
     let portalOccluded = false;
-    const MIN_FRAME_INTERVAL_MS = 1000 / 60;
+    let disposed = false;
+
+    const getBaseFrameIntervalMs = () => {
+      if (isSoftwareRenderer) return 140;
+      if (cssWidth <= 768 || !finePointerQuery.matches) return 1000 / 30;
+      return 1000 / 60;
+    };
+    let adaptiveIntervalMs = getBaseFrameIntervalMs();
 
     const stopLoop = () => {
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
         rafId = 0;
       }
+      if (frameTimerId !== 0) {
+        window.clearTimeout(frameTimerId);
+        frameTimerId = 0;
+      }
+    };
+
+    const scheduleNextFrame = () => {
+      if (disposed || reducedMotionQuery.matches || document.hidden || portalOccluded) return;
+      if (rafId !== 0 || frameTimerId !== 0) return;
+      if (adaptiveIntervalMs > 45) {
+        frameTimerId = window.setTimeout(() => {
+          frameTimerId = 0;
+          if (!disposed && !reducedMotionQuery.matches && !document.hidden && !portalOccluded && rafId === 0) {
+            rafId = window.requestAnimationFrame(tick);
+          }
+        }, Math.round(adaptiveIntervalMs));
+      } else {
+        rafId = window.requestAnimationFrame(tick);
+      }
     };
 
     const tick = (now: number) => {
       rafId = 0;
-      if (reducedMotionQuery.matches || document.hidden || portalOccluded) return;
+      if (disposed || reducedMotionQuery.matches || document.hidden || portalOccluded) return;
 
       const deltaMs = now - lastDrawTimestamp;
-      // Gracefully pace slow background simulation at <= 60fps on 120Hz/240Hz displays.
-      if (deltaMs < MIN_FRAME_INTERVAL_MS - 1.5) {
-        rafId = window.requestAnimationFrame(tick);
+      if (deltaMs < adaptiveIntervalMs - 1.5) {
+        scheduleNextFrame();
         return;
       }
       lastDrawTimestamp = now;
       pausedElapsed = (now - startTimestamp) * 0.001;
       const dtScale = Math.min(2.5, Math.max(0.5, deltaMs / 16.6667));
+
+      const frameStart = performance.now();
       renderFrame(pausedElapsed, dtScale);
-      rafId = window.requestAnimationFrame(tick);
+      const renderCostMs = performance.now() - frameStart;
+
+      const baseInterval = getBaseFrameIntervalMs();
+      if (renderCostMs > 20 || isSoftwareRenderer) {
+        const targetCooldown = Math.min(480, Math.max(baseInterval, renderCostMs * 2.5));
+        adaptiveIntervalMs = adaptiveIntervalMs * 0.5 + targetCooldown * 0.5;
+      } else {
+        adaptiveIntervalMs = Math.max(baseInterval, adaptiveIntervalMs * 0.85 + baseInterval * 0.15);
+      }
+
+      scheduleNextFrame();
     };
 
     const startLoop = () => {
+      if (disposed) return;
       if (reducedMotionQuery.matches) {
         stopLoop();
         renderFrame(0);
         return;
       }
-      if (document.hidden || portalOccluded || rafId !== 0) return;
+      if (document.hidden || portalOccluded || rafId !== 0 || frameTimerId !== 0) return;
       const now = performance.now();
       startTimestamp = now - pausedElapsed * 1000;
-      lastDrawTimestamp = now - MIN_FRAME_INTERVAL_MS;
-      rafId = window.requestAnimationFrame(tick);
+      lastDrawTimestamp = now - adaptiveIntervalMs;
+      scheduleNextFrame();
     };
 
     const syncScroll = (snapImmediate = false) => {
@@ -747,8 +801,6 @@ export function SiteParticleField({ voidText: initialVoidText }: SiteParticleFie
         startLoop();
       }
     };
-
-    let disposed = false;
 
     const applyRouteState = (nextVoidText?: string) => {
       if (disposed) return;

@@ -13,7 +13,7 @@ type WorkShowcaseIndexProps = {
 function WorkGalleryMedia({ client, priority }: { client: ClientWork; priority: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { hydrated, reducedMotion, userPaused, activeVideo, activePoster, togglePlayback } =
+  const { hydrated, reducedMotion, userPaused, shouldLoadVideo, activeVideo, activePoster, togglePlayback } =
     useShowcaseVideoPlayback({
       media: client.portalMedia,
       stageRef,
@@ -47,9 +47,8 @@ function WorkGalleryMedia({ client, priority }: { client: ClientWork; priority: 
             key={activeVideo}
             ref={videoRef}
             className="work-gallery-video"
-            src={activeVideo}
+            src={shouldLoadVideo ? activeVideo : undefined}
             poster={activePoster}
-            autoPlay
             muted
             loop
             playsInline
@@ -102,13 +101,10 @@ export function WorkShowcaseIndex({ clients }: WorkShowcaseIndexProps) {
 
     const items = Array.from(root.querySelectorAll<HTMLElement>(".work-gallery-item"));
     const foldThreshold = window.innerHeight * 0.94;
-    const toObserve: HTMLElement[] = [];
+    const toObserve = items.filter((item) => item.getBoundingClientRect().top > foldThreshold);
 
-    for (const item of items) {
-      if (item.getBoundingClientRect().top > foldThreshold) {
-        item.dataset.reveal = "pending";
-        toObserve.push(item);
-      }
+    for (const item of toObserve) {
+      item.dataset.reveal = "pending";
     }
 
     if (toObserve.length === 0) return;

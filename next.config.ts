@@ -64,7 +64,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/:file(llms\\.txt|llms-full\\.txt|pricing\\.md)",
-        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" },
+        ],
+      },
+      {
+        source: "/(images|videos|logos)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" },
+        ],
+      },
+      {
+        source: "/:asset(og\\.png|favicon\\.ico)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+        ],
       },
       {
         source: "/for-ai",

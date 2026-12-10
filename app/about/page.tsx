@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
+import { pageMetadata, siteLastUpdatedDisplay, webPageJsonLd } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactCTA } from "@/components/ContactCTA";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import { principles } from "@/components/siteContent";
 
 export const metadata: Metadata = pageMetadata(
   "/about",
-  "About the Studio",
+  "Independent Brand & Web Studio",
   "Gamoventure is a remote-first studio in India uniting brand identity, frontend engineering, visual production, and social presence under one roof.",
 );
 
 export default function AboutPage() {
   return (
     <SitePage>
+      <JsonLd
+        data={webPageJsonLd({
+          type: "AboutPage",
+          name: "Independent Brand & Web Studio | Gamoventure",
+          description:
+            "Gamoventure is a remote-first studio in India uniting brand identity, frontend engineering, visual production, and social presence under one roof.",
+          path: "/about",
+        })}
+      />
       <PageHero
         title={<>An independent studio built to keep brands cohesive.</>}
         copy="Gamoventure is a remote-first brand, web, and visual studio based in India, working directly with founders, manufacturers, craft labels, and operating teams across India and international markets."

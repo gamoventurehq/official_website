@@ -14,7 +14,7 @@ type CaseWalkthroughVideoProps = {
 export function CaseWalkthroughVideo({ slug, title, domain, media }: CaseWalkthroughVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { hydrated, reducedMotion, userPaused, activeVideo, activePoster, togglePlayback } =
+  const { hydrated, reducedMotion, userPaused, shouldLoadVideo, activeVideo, activePoster, togglePlayback } =
     useShowcaseVideoPlayback({
       media,
       stageRef: containerRef,
@@ -47,9 +47,8 @@ export function CaseWalkthroughVideo({ slug, title, domain, media }: CaseWalkthr
             key={activeVideo}
             ref={videoRef}
             className="case-walkthrough-video"
-            src={activeVideo}
+            src={shouldLoadVideo ? activeVideo : undefined}
             poster={activePoster}
-            autoPlay
             muted
             loop
             playsInline

@@ -12,7 +12,7 @@ export function Hero() {
 
         <div className="hero-bottom">
           <h1 className="hero-lead open-heading">
-            Brands, websites, and visuals built under one roof.
+            Brand identity, custom websites, and studio visuals under one roof.
           </h1>
 
           <div className="hero-bottom-right">

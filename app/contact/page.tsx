@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { linkedinUrl, pageMetadata } from "@/lib/seo";
+import { linkedinUrl, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { ArrowIcon } from "@/components/ArrowIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SitePage } from "@/components/SitePage";
 import { contact, whatsappLink } from "@/components/siteContent";
@@ -16,6 +17,15 @@ export const metadata: Metadata = pageMetadata(
 export default function ContactPage() {
   return (
     <SitePage>
+      <JsonLd
+        data={webPageJsonLd({
+          type: "ContactPage",
+          name: "Start a Project or Retainer | Gamoventure",
+          description:
+            "Contact Gamoventure to scope brand identity, a custom website, visual production, or ongoing social presence. Every engagement is custom-scoped.",
+          path: "/contact",
+        })}
+      />
       <PageHero
         compact
         title={<>Start a conversation with the studio.</>}

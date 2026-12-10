@@ -17,14 +17,11 @@ export function PortfolioMotion() {
     if (typeof IntersectionObserver === "undefined") return;
 
     const foldThreshold = window.innerHeight * 0.94;
-    const toObserve: HTMLElement[] = [];
+    // Batch all layout reads before mutating attributes to avoid forced reflows.
+    const toObserve = elements.filter((element) => element.getBoundingClientRect().top > foldThreshold);
 
-    for (const element of elements) {
-      const rect = element.getBoundingClientRect();
-      if (rect.top > foldThreshold) {
-        element.dataset.reveal = "pending";
-        toObserve.push(element);
-      }
+    for (const element of toObserve) {
+      element.dataset.reveal = "pending";
     }
 
     if (toObserve.length === 0) return;

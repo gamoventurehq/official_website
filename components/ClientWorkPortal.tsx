@@ -21,7 +21,7 @@ function ShowcaseVideoSpread({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const { hydrated, reducedMotion, userPaused, activeVideo, activePoster, togglePlayback } =
+  const { hydrated, reducedMotion, userPaused, shouldLoadVideo, activeVideo, activePoster, togglePlayback } =
     useShowcaseVideoPlayback({
       media: client.portalMedia,
       stageRef,
@@ -53,9 +53,8 @@ function ShowcaseVideoSpread({
             key={activeVideo}
             ref={videoRef}
             className="work-showcase-video"
-            src={activeVideo}
+            src={shouldLoadVideo ? activeVideo : undefined}
             poster={activePoster}
-            autoPlay
             muted
             loop
             playsInline
@@ -195,13 +194,10 @@ export function ClientWorkShowcase({ clients }: ClientWorkShowcaseProps) {
 
     const tiles = Array.from(root.querySelectorAll<HTMLElement>(".work-still-tile"));
     const foldThreshold = window.innerHeight * 0.94;
-    const toObserve: HTMLElement[] = [];
+    const toObserve = tiles.filter((tile) => tile.getBoundingClientRect().top > foldThreshold);
 
-    for (const tile of tiles) {
-      if (tile.getBoundingClientRect().top > foldThreshold) {
-        tile.dataset.reveal = "pending";
-        toObserve.push(tile);
-      }
+    for (const tile of toObserve) {
+      tile.dataset.reveal = "pending";
     }
 
     if (toObserve.length === 0) return;

@@ -42,6 +42,8 @@ export function useShowcaseVideoPlayback({
   const isMobileViewport = useMediaQuery("(max-width: 768px)");
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [userPaused, setUserPaused] = useState(false);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const canLoadVideo = shouldLoadVideo || (hydrated && typeof IntersectionObserver === "undefined");
 
   const activeVideo = isMobileViewport
     ? media.mobileVideo ?? media.desktopVideo
@@ -68,7 +70,7 @@ export function useShowcaseVideoPlayback({
       video.muted = true;
       video.defaultMuted = true;
       video.volume = 0;
-      if (document.hidden || !isVisible) {
+      if (document.hidden || !isVisible || !canLoadVideo) {
         video.pause();
         return;
       }
@@ -95,6 +97,9 @@ export function useShowcaseVideoPlayback({
     const observer = new IntersectionObserver(
       (entries) => {
         isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible && !shouldLoadVideo) {
+          setShouldLoadVideo(true);
+        }
         syncPlayback();
       },
       { threshold, rootMargin },
@@ -106,11 +111,14 @@ export function useShowcaseVideoPlayback({
       observer.disconnect();
       video.pause();
     };
-  }, [hydrated, reducedMotion, activeVideo, userPaused, stageRef, videoRef, threshold, rootMargin]);
+  }, [hydrated, reducedMotion, activeVideo, userPaused, shouldLoadVideo, canLoadVideo, stageRef, videoRef, threshold, rootMargin]);
 
   const togglePlayback = () => {
     const nextPaused = !userPaused;
     setUserPaused(nextPaused);
+    if (!nextPaused && !shouldLoadVideo) {
+      setShouldLoadVideo(true);
+    }
     const video = videoRef.current;
     if (!video) return;
     video.muted = true;
@@ -127,6 +135,7 @@ export function useShowcaseVideoPlayback({
     hydrated,
     reducedMotion,
     userPaused,
+    shouldLoadVideo: canLoadVideo,
     activeVideo,
     activePoster,
     togglePlayback,

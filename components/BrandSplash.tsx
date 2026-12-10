@@ -106,7 +106,7 @@ export function BrandSplash() {
     };
     finishRef.current = finish;
 
-    const hardFailsafe = window.setTimeout(finish, 4200);
+    const hardFailsafe = window.setTimeout(finish, 2800);
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") finish();
@@ -196,39 +196,39 @@ export function BrandSplash() {
           timelineRef.current = intro;
 
           intro
-            .to(guides, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "power2.out" }, 0)
-            .to(pivot, { autoAlpha: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.04)
+            .to(guides, { autoAlpha: 1, scale: 1, duration: 0.2, ease: "power2.out" }, 0)
+            .to(pivot, { autoAlpha: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, 0.02)
             .to(
               primaryRing,
-              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.56, ease: "power2.inOut" },
-              0.06,
+              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.4, ease: "power2.inOut" },
+              0.04,
             )
             .to(
               secondaryRing,
-              { autoAlpha: 0.68, strokeDashoffset: 0, duration: 0.54, ease: "power2.inOut" },
-              0.14,
+              { autoAlpha: 0.68, strokeDashoffset: 0, duration: 0.38, ease: "power2.inOut" },
+              0.09,
             )
             .to(
               verticalCore,
-              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.36, ease: "power3.out" },
-              0.34,
+              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.26, ease: "power3.out" },
+              0.22,
             )
             .to(
               diagonalCore,
-              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.36, ease: "power3.out" },
-              0.42,
+              { autoAlpha: 1, strokeDashoffset: 0, duration: 0.26, ease: "power3.out" },
+              0.28,
             )
             .to(
               emblem,
-              { color: paperBright, duration: 0.48, ease: "power2.out" },
-              0.48,
+              { color: paperBright, duration: 0.32, ease: "power2.out" },
+              0.32,
             );
         }, root);
 
         const readinessBarrier = Promise.race([
           Promise.all([fontsReadyPromise, wordmarkReadyPromise]),
           new Promise<void>((resolve) => {
-            readinessTimeout = window.setTimeout(resolve, 2100);
+            readinessTimeout = window.setTimeout(resolve, 1100);
           }),
         ]);
 
@@ -244,7 +244,7 @@ export function BrandSplash() {
               exit.set(navMark, { autoAlpha: 0 }, 0);
             }
 
-            exit.to(guides, { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 0);
+            exit.to(guides, { autoAlpha: 0, duration: 0.12, ease: "power2.out" }, 0);
 
             if (emblem && navMark) {
               exit.to(
@@ -265,28 +265,28 @@ export function BrandSplash() {
                     const target = navMark.getBoundingClientRect();
                     return source.width > 0 ? target.width / source.width : 0.2;
                   },
-                  duration: 0.48,
+                  duration: 0.36,
                   ease: "expo.inOut",
                 },
-                0.04,
+                0.02,
               );
             } else if (emblem) {
-              exit.to(emblem, { autoAlpha: 0, scale: 0.88, duration: 0.34, ease: "power2.inOut" }, 0.04);
+              exit.to(emblem, { autoAlpha: 0, scale: 0.88, duration: 0.28, ease: "power2.inOut" }, 0.02);
             }
 
             exit.to(
               backdrop,
-              { autoAlpha: 0, duration: 0.44, ease: "power2.inOut" },
-              0.08,
+              { autoAlpha: 0, duration: 0.32, ease: "power2.inOut" },
+              0.04,
             );
 
             if (navMark) {
-              exit.to(navMark, { autoAlpha: 1, duration: 0.16, ease: "power2.out" }, 0.4);
+              exit.to(navMark, { autoAlpha: 1, duration: 0.14, ease: "power2.out" }, 0.28);
             }
 
             exit
-              .to(emblem, { autoAlpha: 0, duration: 0.16, ease: "power2.out" }, 0.42)
-              .to(root, { autoAlpha: 0, pointerEvents: "none", duration: 0.1 }, 0.54);
+              .to(emblem, { autoAlpha: 0, duration: 0.14, ease: "power2.out" }, 0.3)
+              .to(root, { autoAlpha: 0, pointerEvents: "none", duration: 0.08 }, 0.38);
           });
         });
       });

@@ -114,7 +114,7 @@ export default async function CapabilityDetailPage({ params }: Props) {
             {capability.stages.map((stage) => (
               <article className="process-card reveal-block" key={stage.step}>
                 <small className="process-step-counter">{stage.step}</small>
-                <span>{stage.title}</span>
+                <h3>{stage.title}</h3>
                 <p>{stage.copy}</p>
               </article>
             ))}

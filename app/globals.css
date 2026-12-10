@@ -1381,7 +1381,8 @@ html[data-splash-gate="pending"]::after {
   .capability-card:hover {
     transform: translateY(-2px);
   }
-  .capability-card:hover h3 {
+  .capability-card:hover h3,
+  .capability-card:hover .capability-card-summary {
     color: var(--golden-apricot);
   }
   .capability-card:hover > i {
@@ -1394,23 +1395,27 @@ html[data-splash-gate="pending"]::after {
   transform: scale(0.97);
 }
 
-.capability-card > span {
+.capability-card h3 {
   position: relative;
   z-index: 1;
+  margin: 0;
   color: var(--soft-amber-cream);
+  font-family: var(--font-body);
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-shadow: var(--halo-text);
+  transition: color 200ms var(--ease-out);
 }
 
-.capability-card h3 {
+.capability-card .capability-card-summary {
   position: relative;
   z-index: 1;
   max-width: 24ch;
   margin: 0;
   padding-inline-end: 28px;
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 2.6vw, 2.85rem);
   font-weight: 400;
   letter-spacing: -0.04em;
@@ -1507,7 +1512,8 @@ html[data-splash-gate="pending"]::after {
   font-variant-numeric: tabular-nums;
 }
 
-.process-card span {
+.process-card h3 {
+  margin: 0;
   color: var(--paper-bright);
   font-family: var(--font-display);
   font-size: clamp(1.85rem, 3.2vw, 3.2rem);

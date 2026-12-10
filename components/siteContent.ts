@@ -60,6 +60,7 @@ export type ClientWork = {
   readonly href: string;
   readonly sector: string;
   readonly category: string;
+  readonly ogImage: string;
   readonly metaTitle: string;
   readonly metaDescription: string;
   readonly summary: string;
@@ -79,7 +80,7 @@ export const capabilities: readonly Capability[] = [
     slug: "brand-identity",
     title: "Brand identity",
     navTitle: "Brand identity",
-    metaTitle: "Brand Identity Design Studio",
+    metaTitle: "Brand Identity Design Studio India",
     metaDescription:
       "Complete brand identities built from scratch in up to two weeks: positioning, logos, typography, color systems, and kits ready for web and social.",
     heroTitle: "Brand identities built from scratch around what you make.",
@@ -147,7 +148,7 @@ export const capabilities: readonly Capability[] = [
     slug: "websites",
     title: "Flagship websites",
     navTitle: "Flagship websites",
-    metaTitle: "Custom Websites & Interactive Builds",
+    metaTitle: "Custom Website Design & Next.js Studio",
     metaDescription:
       "Bespoke Next.js and React websites, interactive product launches, and motion engineering built directly in code for real-device speed and clarity.",
     heroTitle: "Flagship websites designed and engineered directly in code.",
@@ -215,7 +216,7 @@ export const capabilities: readonly Capability[] = [
     slug: "visual-production",
     title: "Visual production",
     navTitle: "Visual production",
-    metaTitle: "Photo Shoots, AI Imagery & Video",
+    metaTitle: "Product Photo Shoots & AI Visuals",
     metaDescription:
       "Physical product and studio photo shoots paired with art-directed AI imagery and video for websites, collection lookbooks, and social campaigns.",
     heroTitle: "Physical photo shoots paired with AI-assisted imagery and video.",
@@ -305,7 +306,7 @@ export const capabilities: readonly Capability[] = [
     slug: "social-presence",
     title: "Social media and presence",
     navTitle: "Social & brand presence",
-    metaTitle: "Social Media & Brand Presence Studio",
+    metaTitle: "Instagram & LinkedIn Brand Studio",
     metaDescription:
       "Ongoing Instagram and LinkedIn content creation, studio visuals, and B2B brand positioning run by the same studio shaping your identity and website.",
     heroTitle: "Ongoing social presence across Instagram, LinkedIn, and beyond.",
@@ -510,6 +511,7 @@ export const clientWorks: readonly ClientWork[] = [
     href: "https://karmarisedglobal.com",
     sector: "Cross-border manufacturing",
     category: "Brand identity & website · Cross-border manufacturing",
+    ogImage: "/images/work/karmarise-d-global-og.jpg",
     metaTitle: "KarmaRise D Global: Brand & Website",
     metaDescription:
       "How Gamoventure created the brand identity from scratch and flagship cross-border manufacturing website for KarmaRise D Global across Europe and India.",
@@ -518,11 +520,11 @@ export const clientWorks: readonly ClientWork[] = [
     detail:
       "Built to present own-brand sourcing across leather goods, apparel, textiles, and home decor, pairing a new visual identity with clear production and inquiry pathways from sketch to European delivery.",
     startingPoint:
-      "European boutiques and retail buyers evaluating Indian manufacturing partners judge reliability within seconds. KarmaRise D Global needed a brand identity and digital home that communicated clear sourcing discipline across leather goods, apparel, textiles, and home decor.",
+      "European boutiques and retail buyers evaluating Indian manufacturing partners judge reliability within seconds. KarmaRise D Global needed a brand identity and digital home that communicated clear sourcing discipline across leather goods, apparel, textiles, and home decor without looking like a generic trade directory.",
     identityWork:
-      "Gamoventure built the KarmaRise D Global brand identity from scratch, setting a grounded, editorial visual system, typography, and color direction tailored for international retail decision-makers rather than generic export templates.",
+      "Gamoventure built the KarmaRise D Global brand identity from scratch, setting a grounded, editorial visual system, bilingual EN/ES typography cues, and a tactile color direction tailored for international retail decision-makers evaluating Indian production units.",
     webArchitecture:
-      "We structured the flagship website around how retail buyers evaluate manufacturing partners: category depth, artisan and factory capabilities, sketch-to-delivery workflow clarity, and direct sourcing inquiry paths across desktop and mobile.",
+      "We structured the flagship website around how retail buyers evaluate manufacturing partners: category depth across four core production lines, artisan and factory oversight, sketch-to-shop-door workflow clarity, and direct sourcing inquiry paths across desktop and mobile.",
     deliverables: [
       "Brand identity from scratch",
       "Visual direction and typography system",
@@ -549,6 +551,7 @@ export const clientWorks: readonly ClientWork[] = [
     href: "https://almarisedbrand.com",
     sector: "Artisan craft & textiles",
     category: "Brand identity & website · Artisan craft & textiles",
+    ogImage: "/images/work/almarise-d-brand-og.jpg",
     metaTitle: "AlmaRise D Brand: Identity & Website",
     metaDescription:
       "Brand identity from scratch and editorial collection website for AlmaRise D Brand, an India-to-Europe upcycled textile, organic fabric, and craft label.",
@@ -557,11 +560,11 @@ export const clientWorks: readonly ClientWork[] = [
     detail:
       "Shaped around the label's visual identity and three collections, AlmaRise D Reborn, AlmaRise D Organic, and AlmaRise D Home Decor, alongside its artisan craft philosophy and women's training initiative.",
     startingPoint:
-      "AlmaRise D Brand needed to introduce three distinct sustainable collections to European buyers without feeling like a generic eco template. The brand required warmth, editorial restraint, and clear separation across its product lines.",
+      "AlmaRise D Brand needed to introduce three distinct sustainable collections to European buyers without feeling like a generic eco template. The brand required editorial restraint, cultural warmth, and clear separation across its product lines and wholesale inquiry entry points.",
     identityWork:
-      "Gamoventure created the AlmaRise D Brand identity from scratch, establishing a tactile visual system and refined typographic voice built to carry the story of upcycled sarees, organic plant-waste fabrics, and artisan home decor.",
+      "Gamoventure created the AlmaRise D Brand identity from scratch, establishing a tactile visual system, deep aubergine-and-warm-linen atmosphere, and refined typographic voice built to carry the story of upcycled sarees, organic plant-waste fabrics, and artisan home decor.",
     webArchitecture:
-      "We designed and engineered a responsive editorial website organized around AlmaRise D Reborn, AlmaRise D Organic, and AlmaRise D Home Decor, giving equal clarity to collection craftsmanship and the label's women's training initiative.",
+      "We designed and engineered a responsive editorial website organized around AlmaRise D Reborn, AlmaRise D Organic, and AlmaRise D Home Decor, integrating smooth collection reveals, a WebGL spiral lookbook stage, bilingual EN/ES support, and equal visibility for the label's women's training initiative.",
     deliverables: [
       "Brand identity from scratch",
       "Editorial visual system and brand voice structure",
@@ -588,6 +591,7 @@ export const clientWorks: readonly ClientWork[] = [
     href: "https://www.shreemarutitransportservice.in/",
     sector: "Industrial logistics",
     category: "Brand identity & website · Industrial logistics",
+    ogImage: "/images/work/shree-maruti-transport-og.jpg",
     metaTitle: "Shree Maruti Transport Case Study",
     metaDescription:
       "Brand identity from scratch and multi-page corporate website with structured inquiry flows for Shree Maruti Transport Service in Bhiwandi, Maharashtra.",
@@ -596,11 +600,11 @@ export const clientWorks: readonly ClientWork[] = [
     detail:
       "Pairs a high-contrast off-white, charcoal, and signal-red visual identity with tanker fleet capability, safety standards, pan-India coverage, and a structured movement inquiry flow.",
     startingPoint:
-      "Industrial buyers hiring chemical and liquid cargo fleets care about safety discipline, fleet readiness, and fast quoting. Shree Maruti Transport Service needed a sharp brand identity and multi-page web presence reflecting its real operational capability across India.",
+      "Industrial buyers hiring chemical and liquid cargo fleets evaluate safety discipline, regulatory compliance, fleet readiness, and fast quoting. Shree Maruti Transport Service needed a sharp brand identity and multi-page corporate web presence reflecting its pan-India operating capability since 2011.",
     identityWork:
-      "Gamoventure built the visual identity from scratch using a crisp off-white, charcoal, and signal-red palette paired with editorial serif and condensed industrial typography that signals operational reliability across digital and corporate surfaces.",
+      "Gamoventure built the visual identity from scratch using a crisp off-white, charcoal, and signal-red palette paired with editorial serif display headlines and clean corporate typography that signals operational reliability across digital and fleet touchpoints.",
     webArchitecture:
-      "We engineered a fast multi-page corporate website presenting tanker specifications across chemical solvents, food-grade, and pharma cargo, safety and regulatory standards, and a structured movement inquiry flow so operations teams receive complete load details upfront.",
+      "We engineered a fast multi-page corporate website presenting tanker specifications across chemical solvents, food-grade, and pharma cargo, safety and regulatory standards from Bhiwandi across India, and a structured movement inquiry flow so operations teams receive complete load details upfront.",
     deliverables: [
       "Brand identity from scratch",
       "Off-white, charcoal, and signal-red visual system",

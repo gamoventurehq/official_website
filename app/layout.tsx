@@ -32,20 +32,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
   title: {
-    default: "Gamoventure | Brand, Web & Visual Studio",
+    default: "Gamoventure | Brand Identity, Web & Visual Studio",
     template: "%s | Gamoventure",
   },
   description:
-    "Independent studio in India building brand identities from scratch, custom websites, photo and AI-assisted visuals, and ongoing social presence.",
+    "Brand, web & visual studio in India crafting brand identities from scratch, custom Next.js websites, studio & AI visuals, and social presence.",
   icons: {
     icon: [
       { url: "/favicon.ico" },
       { url: "/logos/brand-mark.svg", type: "image/svg+xml" },
       { url: "/logos/symbol.png", type: "image/png" },
     ],
+    apple: [{ url: "/logos/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
   openGraph: {
-    title: "Gamoventure | Brand, Web & Visual Studio",
+    title: "Gamoventure | Brand Identity, Web & Visual Studio",
     description:
       "Brand identities from scratch, custom websites, physical photo shoots with AI-assisted visuals, and ongoing social presence under one roof.",
     type: "website",
@@ -53,14 +54,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gamoventure | Brand, Web & Visual Studio",
+    title: "Gamoventure | Brand Identity, Web & Visual Studio",
     description:
       "Brand identities from scratch, custom websites, physical photo shoots with AI-assisted visuals, and ongoing social presence under one roof.",
     images: ["/og.png"],
   },
 };
 
-const splashGateScript = `(function(){try{document.documentElement.dataset.js="true";if(location.pathname==="/"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("gamoventure:splash-seen")){document.documentElement.dataset.splashGate="pending";window.setTimeout(function(){if(document.documentElement.dataset.splashGate==="pending"){delete document.documentElement.dataset.splashGate;}},2500);}}catch(e){}})();`;
+const splashGateScript = `(function(){try{document.documentElement.dataset.js="true";if(location.pathname==="/"&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.getItem("gamoventure:splash-seen")){document.documentElement.dataset.splashGate="pending";window.setTimeout(function(){if(document.documentElement.dataset.splashGate==="pending"){delete document.documentElement.dataset.splashGate;}},1800);}}catch(e){}})();`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

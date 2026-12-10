@@ -13,7 +13,7 @@ import {
   getCapabilityBySlug,
   getClientWorkBySlug,
 } from "@/components/siteContent";
-import { creativeWorkJsonLd, pageMetadata, siteLastUpdatedDisplay } from "@/lib/seo";
+import { creativeWorkJsonLd, pageMetadata, siteLastUpdated, siteLastUpdatedDisplay } from "@/lib/seo";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `/work/${client.slug}`,
     client.metaTitle,
     client.metaDescription,
+    client.ogImage,
   );
 }
 
@@ -56,6 +57,18 @@ export default async function ClientWorkDetailPage({ params }: Props) {
           path: `/work/${client.slug}`,
           liveUrl: client.href,
           keywords: client.highlights,
+          image: client.portalMedia.desktopPoster,
+          dateModified: siteLastUpdated,
+          ...(client.portalMedia.desktopVideo
+            ? {
+                video: {
+                  name: `${client.name} website walkthrough`,
+                  description: client.portalMedia.posterAlt ?? client.summary,
+                  contentPath: client.portalMedia.desktopVideo,
+                  thumbnailPath: client.portalMedia.desktopPoster,
+                },
+              }
+            : {}),
         })}
       />
 
